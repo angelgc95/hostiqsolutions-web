@@ -121,13 +121,7 @@
   margin-top: 16px;
 }
 
-/* 4. Cómo se contrata --------------------------------------------------------- */
-
-.cm-product {
-  margin-top: 20px;
-}
-
-/* 5. Movimiento --------------------------------------------------------------- */
+/* 4. Movimiento --------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
   /* Entrada: el calendario se descubre de izquierda a derecha */

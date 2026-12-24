@@ -1,0 +1,90 @@
+{{> head}}
+<link rel="stylesheet" href="{{root}}css/legal.css">
+</head>
+<body>
+
+{{> cabecera}}
+
+<main id="contenido">
+
+  <article class="legal surface">
+    <div class="wrap">
+      <header class="legal__head">
+        <h1 class="display xl reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:.titulo}}</span></span></h1>
+        <p class="lead soft">{{t:.entrada}}</p>
+      </header>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.titular.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.titular.texto}}</p>
+          {{> titular}}
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.objeto.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.objeto.1}}</p>
+          <p>{{t:.objeto.2}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.uso.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.uso.1}}</p>
+          <p>{{t:.uso.2}}</p>
+          <p>{{t:.uso.3}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.propiedad.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.propiedad.1}}</p>
+          <p>{{t:.propiedad.2}}</p>
+          <p>{{t:.propiedad.3}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.enlaces.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.enlaces.1}}</p>
+          <p>{{t:.enlaces.2}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.responsabilidad.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.responsabilidad.1}}</p>
+          <p>{{t:.responsabilidad.2}}</p>
+          <p>{{t:.responsabilidad.3}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.precios.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.precios.1}}</p>
+          <p>{{t:.precios.2}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.ley.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.ley.1}}</p>
+          <p>{{t:.ley.2}}</p>
+        </div>
+      </section>
+
+      <p class="legal__date small soft">{{t:.actualizado}}</p>
+    </div>
+  </article>
+
+</main>
+
+{{> pie}}

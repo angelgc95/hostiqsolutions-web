@@ -1,0 +1,105 @@
+{{> head}}
+<link rel="stylesheet" href="{{root}}css/legal.css">
+</head>
+<body>
+
+{{> cabecera}}
+
+<main id="contenido">
+
+  <article class="legal surface">
+    <div class="wrap">
+      <header class="legal__head">
+        <h1 class="display xl reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:.titulo}}</span></span></h1>
+        <p class="lead soft">{{t:.entrada}}</p>
+      </header>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.responsable.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.responsable.texto}}</p>
+          {{> titular}}
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.que.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.que.1}}</p>
+          <p>{{t:.que.2}}</p>
+          <p>{{t:.que.3}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.fines.titulo}}</h2>
+        <div class="legal__text">
+          <ul>
+            <li>{{t:.fines.1}}</li>
+            <li>{{t:.fines.2}}</li>
+            <li>{{t:.fines.3}}</li>
+          </ul>
+          <p>{{t:.fines.4}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.plazo.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.plazo.1}}</p>
+          <p>{{t:.plazo.2}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.terceros.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.terceros.1}}</p>
+          <p>{{t:.terceros.intro}}</p>
+          <ul>
+            <li>{{t:.terceros.github}}</li>
+            <li>{{t:.terceros.fontshare}}</li>
+            <li>{{t:.terceros.whatsapp}}</li>
+          </ul>
+          <p>{{t:.terceros.fuera}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.derechos.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.derechos.intro}}</p>
+          <ul>
+            <li>{{t:.derechos.acceso}}</li>
+            <li>{{t:.derechos.rectificacion}}</li>
+            <li>{{t:.derechos.supresion}}</li>
+            <li>{{t:.derechos.oposicion}}</li>
+            <li>{{t:.derechos.limitacion}}</li>
+            <li>{{t:.derechos.portabilidad}}</li>
+          </ul>
+          <p>{{t:.derechos.como}}</p>
+          <p>{{t:.derechos.aepd}} <a href="https://www.aepd.es/">www.aepd.es</a></p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.cookies.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.cookies.texto}}</p>
+        </div>
+      </section>
+
+      <section class="legal__section split">
+        <h2 class="h3">{{t:.cambios.titulo}}</h2>
+        <div class="legal__text">
+          <p>{{t:.cambios.texto}}</p>
+        </div>
+      </section>
+
+      <p class="legal__date small soft">{{t:.actualizado}}</p>
+    </div>
+  </article>
+
+</main>
+
+{{> pie}}

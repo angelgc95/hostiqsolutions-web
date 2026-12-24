@@ -11,7 +11,10 @@
         <a href="{{url:contacto}}"{{current:contacto}}>{{t:comun.menu.contacto}}</a>{{langs}}
       </nav>
       <p>{{t:comun.pie.firma}}</p>
-      <p class="site-footer__legal"><span>{{t:comun.pie.aviso_legal}} <span class="pending">{{t:comun.pendiente}}</span></span><span>{{t:comun.pie.privacidad}} <span class="pending">{{t:comun.pendiente}}</span></span></p>
+      <nav class="site-footer__legal" aria-label="{{t:comun.pie.legal_aria}}">
+        <a href="{{url:aviso-legal}}"{{current:aviso-legal}}>{{t:comun.pie.aviso_legal}}</a>
+        <a href="{{url:privacidad}}"{{current:privacidad}}>{{t:comun.pie.privacidad}}</a>
+      </nav>
     </div>
   </div>
 </footer>

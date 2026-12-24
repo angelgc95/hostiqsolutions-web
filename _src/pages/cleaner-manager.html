@@ -16,7 +16,7 @@
         <p class="display cm-hero__say">{{t:cleaner-manager.hero.frase}}</p>
         <div class="cm-hero__cta">
           <p class="lead soft">{{t:cleaner-manager.hero.texto}}</p>
-          <a class="btn" href="{{url:contacto}}">{{t:comun.cta.assessment}}</a>
+          <a class="btn" href="{{url:contacto}}">{{t:comun.cta.corto}}</a>
         </div>
       </div>
     </div>
@@ -84,15 +84,20 @@
     <div class="wrap">
       <div class="services-head">
         <h2 class="display h2">{{t:cleaner-manager.contratar.titulo}}</h2>
+        <p class="small soft">{{t:comun.precio.sin_iva}}</p>
       </div>
       <ul class="services" data-reveal>
         <li style="--i:0"><a class="service" href="{{url:servicios}}#operations-optimization">
           <h3 class="h3 service__name">{{t:comun.servicio.operations}}</h3>
           <p class="service__desc">{{t:cleaner-manager.contratar.texto}}</p>
-          <p class="service__price">{{t:comun.precio.presupuesto}}<span>{{t:comun.precio.tras_assessment}}</span></p>
+          <p class="service__price">{{t:comun.precio.entrada}}<span>{{t:comun.precio.incluye_assessment}}</span></p>
+        </a></li>
+        <li style="--i:1"><a class="service" href="{{url:contacto}}">
+          <h3 class="h3 service__name">{{t:comun.menu.cleaner_manager}}</h3>
+          <p class="service__desc">{{t:cleaner-manager.hero.texto}}</p>
+          <p class="service__price">{{t:cleaner-manager.contratar.producto.precio}}<span>{{t:cleaner-manager.contratar.producto.nota}}</span></p>
         </a></li>
       </ul>
-      <p class="small soft cm-product">{{t:cleaner-manager.contratar.precio_producto}} <span class="pending">{{t:comun.pendiente}}</span></p>
     </div>
   </section>
 

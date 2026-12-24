@@ -23,7 +23,7 @@ OUT = SRC.parent
 SITE = 'https://hostiqsolutions.com/'
 DEFAULT = 'es'
 WHATSAPP = 'https://wa.me/34602643035?text='
-PAGES = ['index', 'assessment', 'servicios', 'cleaner-manager', 'caso-real', 'contacto']
+PAGES = ['index', 'assessment', 'servicios', 'cleaner-manager', 'caso-real', 'contacto', 'aviso-legal', 'privacidad']
 OLD = {'services': 'servicios', 'optimisation': 'servicios', 'about': 'caso-real', 'contact': 'contacto'}
 NOTE = '<!-- Generado por _src/build.py. No editar aquí: los cambios van en _src. -->\n'
 REDIRECT = NOTE + '''<!doctype html>

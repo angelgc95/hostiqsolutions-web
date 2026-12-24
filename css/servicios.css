@@ -233,10 +233,6 @@
   max-width: 20em;
 }
 
-.s-terms .soft {
-  margin-top: 10px;
-}
-
 /* Soporte en tierra */
 .s-ground .rule {
   margin-bottom: clamp(32px, 5vw, 64px);

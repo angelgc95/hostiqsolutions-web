@@ -1,0 +1,100 @@
+/* Aviso legal y Privacidad. Se carga después de site.css y solo usa sus tokens.
+   Página de texto: titular, y cada apartado en dos columnas (.split) con su
+   título a la izquierda y el texto, a medida de lectura, a la derecha. */
+
+.legal {
+  padding-block: clamp(20px, 4.5vw, 64px) var(--space-section);
+}
+
+.legal__head {
+  display: grid;
+  gap: var(--hero-gap);
+  padding-bottom: var(--hero-pb);
+}
+
+.legal__section {
+  padding-block: clamp(28px, 4vw, 48px);
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 899px) {
+  .legal__section {
+    gap: 16px;
+  }
+}
+
+/* Medida de lectura: 30em dan unos 70 caracteres por línea como mucho. */
+.legal__text {
+  display: grid;
+  gap: 16px;
+  max-width: 30em;
+}
+
+.legal__text ul {
+  display: grid;
+  gap: 10px;
+}
+
+.legal__text li {
+  position: relative;
+  padding-left: 22px;
+  text-wrap: pretty;
+}
+
+.legal__text li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 10px;
+  height: 1.5px;
+  background: var(--laton);
+}
+
+/* Datos del titular: etiqueta y valor por fila. */
+.legal__data {
+  margin-top: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.legal__data > div {
+  display: grid;
+  gap: 2px 24px;
+  padding-block: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.legal__data dt {
+  font-size: var(--fs-small);
+  color: var(--fg-soft);
+}
+
+.legal__data dd {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 560px) {
+  .legal__data > div {
+    grid-template-columns: 11em minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+/* Enlace dentro del texto: subrayado tenue en reposo, pleno al pasar o enfocar. */
+.legal__text a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.legal__text a:hover,
+.legal__text a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.legal__date {
+  padding-top: clamp(28px, 4vw, 48px);
+  border-top: 1px solid var(--rule);
+  max-width: none;
+}
