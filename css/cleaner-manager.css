@@ -1,0 +1,222 @@
+/* Cleaner Manager · estilos propios. Se carga después de site.css.
+   Momento de la página: en escritorio las pantallas reales quedan fijadas y el resumen
+   de una limpieza sube y pisa el calendario; en móvil estrecho el calendario se recorre en
+   horizontal al hacer scroll y el resumen sube a su sitio. Todo va ligado a --p, que pone site.js en [data-scroll]. */
+
+/* 1. Hero ------------------------------------------------------------------- */
+
+.cm-hero {
+  padding-bottom: var(--hero-pb);
+}
+
+.cm-hero__body {
+  margin-top: var(--hero-gap);
+}
+
+.cm-hero__say {
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  line-height: 1.06;
+  max-width: 17em;
+}
+
+.cm-hero__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .cm-hero__body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+}
+
+/* 2. Pantallas reales --------------------------------------------------------
+   Sin JS o con movimiento reducido: una debajo de otra, enteras. Por debajo de 560 px
+   el calendario va al triple del ancho dentro de su marco y se desplaza con el dedo o
+   con el teclado. Ninguna captura se pinta más ancha que sus píxeles reales
+   (calendario 1396 px, resumen 788 px). */
+
+.cm-stage {
+  padding-block: clamp(28px, 4vw, 56px) var(--space-section);
+  overflow-x: clip;
+}
+
+.cm-stage__in {
+  display: grid;
+  gap: 40px;
+}
+
+.cm-stage figcaption {
+  margin-top: 14px;
+  max-width: 34em;
+  color: var(--fg-soft);
+  font-size: var(--fs-small);
+}
+
+.cm-cal__pan {
+  container-type: inline-size;
+}
+
+.cm-cal__pan img {
+  max-width: 1396px;
+}
+
+.cm-cal__pan:focus-visible {
+  outline-offset: -3px;
+}
+
+.cm-proof {
+  width: min(100%, 520px);
+  margin-left: auto;
+}
+
+.cm-proof img {
+  max-width: 788px;
+}
+
+@media (max-width: 559px) {
+  .cm-cal__pan {
+    overflow-x: auto;
+  }
+
+  .cm-cal__pan img {
+    width: 300%;
+  }
+}
+
+@media (min-width: 900px) {
+  .cm-proof {
+    width: min(40%, 520px);
+  }
+}
+
+/* 3. Lo que ganas ------------------------------------------------------------ */
+
+.cm-gains {
+  border-bottom: 1px solid var(--rule);
+}
+
+.cm-gains li {
+  position: relative;
+  padding-block: clamp(24px, 3vw, 40px);
+}
+
+.cm-gains .rule {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.cm-gains p {
+  margin-top: 10px;
+  color: var(--fg-soft);
+  font-size: var(--fs-lead);
+}
+
+.cm-gains + .link {
+  margin-top: 16px;
+}
+
+/* 4. Cómo se contrata --------------------------------------------------------- */
+
+.cm-product {
+  margin-top: 20px;
+}
+
+/* 5. Movimiento --------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada: el calendario se descubre de izquierda a derecha */
+  .cm-cal .browser {
+    clip-path: inset(-120px);
+    transition: clip-path 1.4s var(--ease-out) 0.45s;
+  }
+
+  .js .cm-cal:not(.is-in) .browser {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  /* Móvil y tableta: el resumen sube a su sitio */
+  @media (max-width: 899px) {
+    .js .cm-stage__track {
+      --t: clamp(0, calc((var(--p, 0) - 0.25) * 2.6), 1);
+    }
+
+    .js .cm-proof {
+      transform: translateY(calc((1 - var(--t)) * 48px));
+    }
+  }
+
+  /* Móvil estrecho: además, el calendario se recorre de lunes a domingo */
+  @media (max-width: 559px) {
+    .js .cm-cal__pan {
+      overflow: hidden;
+    }
+
+    .js .cm-cal__pan img {
+      transform: translateX(calc(var(--t) * (100cqw - 100%)));
+    }
+  }
+
+  /* Escritorio: escena fijada. La escena mide lo que ocupan las dos capturas (--scene),
+     no la ventana entera: en ventanas altas queda centrada mientras está fijada y no
+     deja hueco al soltarse. El tramo añade 120vh de recorrido; --t va de 0 a 1 dentro. */
+  @media (min-width: 900px) {
+    .js .cm-stage {
+      padding-block: 0;
+    }
+
+    .js .cm-stage__track {
+      --t: clamp(0, calc((var(--p, 0) - 0.34) * 3.4), 1);
+      --w: min(100vw - 2 * var(--gutter), 1344px);            /* ancho útil de .wrap */
+      --drop: clamp(72px, 9vw, 130px);                         /* cuánto baja el resumen sobre el calendario */
+      --pw: min(var(--w) * 0.37, 500px, 100vh - var(--drop) - 140px);
+      --scene: calc(var(--drop) + var(--pw) + 40px);           /* hasta el pie del resumen */
+      --pin: min(100vh, var(--scene) + 72px + clamp(48px, 8vh, 96px));
+      height: calc(var(--pin) + 120vh);
+    }
+
+    /* 72 px de mínimo arriba para la cabecera, que en escritorio no se esconde. */
+    .js .cm-stage__pin {
+      position: sticky;
+      top: calc((100vh - var(--pin)) / 2);
+      display: grid;
+      grid-template-rows: minmax(72px, 1fr) auto 1fr;
+      height: var(--pin);
+    }
+
+    /* Las dos capturas comparten celda: el contenedor mide lo que mida la más alta. */
+    .js .cm-stage__in {
+      grid-row: 2;
+      gap: 0;
+      align-items: start;
+    }
+
+    .js .cm-cal,
+    .js .cm-proof {
+      grid-area: 1 / 1;
+    }
+
+    .js .cm-cal {
+      width: min(100%, calc((100vh - 170px) * 3.79));
+    }
+
+    .js .cm-cal .browser {
+      transform-origin: 0 100%;
+      transform: scale(calc(1 - var(--t) * 0.07));
+      opacity: calc(1 - var(--t) * 0.25);
+    }
+
+    .js .cm-proof {
+      z-index: 1;
+      justify-self: end;
+      width: var(--pw);
+      margin: var(--drop) 0 0;
+      transform: translateY(calc((1 - var(--t)) * 100vh));
+    }
+  }
+}

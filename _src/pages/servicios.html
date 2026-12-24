@@ -1,0 +1,191 @@
+{{> head}}
+<link rel="stylesheet" href="{{root}}css/servicios.css">
+<script src="{{root}}js/servicios.js" defer></script>
+</head>
+<body>
+
+{{> cabecera}}
+
+<main id="contenido">
+
+  <section class="page-hero surface">
+    <div class="wrap">
+      <h1 class="display page-title reveal-lines" data-reveal>
+        <span class="line"><span class="mask" style="--i:0"><span>{{t:servicios.hero.titulo.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:servicios.hero.titulo.2}}</span></span></span>
+        <span class="line"><span class="mask" style="--i:2"><span>{{t:servicios.hero.titulo.3}}</span></span> <span class="mask" style="--i:3"><span>{{t:servicios.hero.titulo.4}}</span></span></span>
+      </h1>
+      <p class="lead soft s-hero__lead">{{t:servicios.hero.texto}}</p>
+      <a class="btn" href="{{url:contacto}}">{{t:comun.cta.assessment}}</a>
+    </div>
+  </section>
+
+  <section class="s-list surface">
+    <div class="wrap s-layout">
+
+      <div class="s-index" data-index>
+        <nav aria-label="{{t:servicios.indice.aria}}">
+        <ol>
+          <li><a href="#assessment">{{t:comun.servicio.assessment}}</a></li>
+          <li><a href="#listing-optimization">{{t:comun.servicio.listing}}</a></li>
+          <li><a href="#operations-optimization">{{t:comun.servicio.operations}}</a></li>
+          <li><a href="#mantenimiento-y-mejoras">{{t:comun.servicio.mantenimiento}}</a></li>
+          <li><a href="#hogar-inteligente">{{t:comun.servicio.hogar}}</a></li>
+          <li><a href="#interiorismo">{{t:comun.servicio.interiorismo}}</a></li>
+        </ol>
+        </nav>
+        <a class="btn" href="{{url:contacto}}">{{t:comun.cta.assessment}}</a>
+      </div>
+
+      <div class="s-items">
+
+        <article class="s-item" id="assessment">
+          <span class="rule" data-reveal aria-hidden="true"></span>
+          <div class="s-item__head">
+            <h2 class="display s-item__name reveal-lines" data-reveal><span class="mask"><span>{{t:comun.servicio.assessment}}</span></span></h2>
+            <p class="s-price">{{t:comun.precio.assessment}}<span>{{t:servicios.assessment.nota}}</span></p>
+          </div>
+          <div class="s-item__body">
+            <p>{{t:servicios.assessment.texto}}</p>
+            <ul class="incl">
+              <li>{{t:servicios.assessment.incluye.1}}</li>
+              <li>{{t:servicios.assessment.incluye.2}}</li>
+              <li>{{t:servicios.assessment.incluye.3}}</li>
+              <li>{{t:servicios.assessment.incluye.4}}</li>
+            </ul>
+            <a class="link" href="{{url:assessment}}">{{t:servicios.assessment.enlace}}</a>
+          </div>
+        </article>
+
+        <article class="s-item" id="listing-optimization">
+          <span class="rule" data-reveal aria-hidden="true"></span>
+          <div class="s-item__head">
+            <h2 class="display s-item__name reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:servicios.listing.titulo.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:servicios.listing.titulo.2}}</span></span></h2>
+            <p class="s-price">{{t:comun.precio.presupuesto}}<span>{{t:comun.precio.tras_assessment}}</span></p>
+          </div>
+          <div class="s-item__body">
+            <ul class="incl incl--2">
+              <li>{{t:servicios.listing.incluye.1}}</li>
+              <li>{{t:servicios.listing.incluye.2}}</li>
+              <li>{{t:servicios.listing.incluye.3}}</li>
+              <li>{{t:servicios.listing.incluye.4}}</li>
+              <li>{{t:servicios.listing.incluye.5}}</li>
+              <li>{{t:servicios.listing.incluye.6}}</li>
+              <li>{{t:servicios.listing.incluye.7}}</li>
+              <li>{{t:servicios.listing.incluye.8}}</li>
+            </ul>
+            <p>{{t:servicios.listing.texto}}</p>
+            <figure class="s-figure">
+              <div class="browser">
+                <div class="browser__bar" aria-hidden="true"></div>
+                <img src="{{root}}img/hba-web-room-1.jpg" width="1280" height="720" loading="lazy" alt="{{t:servicios.listing.foto.alt}}">
+              </div>
+              <figcaption>{{t:servicios.listing.pie_foto}}</figcaption>
+            </figure>
+            <p class="display s-say">{{t:servicios.listing.frase}}</p>
+          </div>
+        </article>
+
+        <article class="s-item" id="operations-optimization">
+          <span class="rule" data-reveal aria-hidden="true"></span>
+          <div class="s-item__head">
+            <h2 class="display s-item__name reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:servicios.operations.titulo.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:servicios.operations.titulo.2}}</span></span></h2>
+            <p class="s-price">{{t:comun.precio.presupuesto}}<span>{{t:comun.precio.tras_assessment}}</span></p>
+          </div>
+          <div class="s-item__body">
+            <p>{{t:servicios.operations.texto}}</p>
+            <ul class="incl">
+              <li>{{t:servicios.operations.incluye.1}}</li>
+              <li>{{t:servicios.operations.incluye.2}}</li>
+              <li>{{t:servicios.operations.incluye.3}}</li>
+              <li>{{t:servicios.operations.incluye.4}}</li>
+              <li>{{t:servicios.operations.incluye.5}}</li>
+            </ul>
+            <figure class="s-figure">
+              <div class="photo" data-reveal><img src="{{root}}img/IMG_9973.jpg" width="1400" height="932" loading="lazy" alt="{{t:servicios.operations.foto.alt}}"></div>
+              <figcaption>{{t:servicios.operations.pie_foto}}</figcaption>
+            </figure>
+            <p>{{t:servicios.operations.cleaner_manager}}</p>
+            <a class="link" href="{{url:cleaner-manager}}">{{t:comun.enlace.cleaner_manager}}</a>
+          </div>
+        </article>
+
+        <article class="s-item" id="mantenimiento-y-mejoras">
+          <span class="rule" data-reveal aria-hidden="true"></span>
+          <div class="s-item__head">
+            <h2 class="display s-item__name reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:servicios.mantenimiento.titulo.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:servicios.mantenimiento.titulo.2}}</span></span></h2>
+            <p class="s-price">{{t:comun.precio.por_trabajo}}<span>{{t:servicios.mantenimiento.nota}}</span></p>
+          </div>
+          <div class="s-item__body">
+            <p>{{t:servicios.mantenimiento.texto.1}}</p>
+            <p>{{t:servicios.mantenimiento.texto.2}}</p>
+            <a class="link" href="#soporte-en-tierra">{{t:servicios.mantenimiento.enlace}}</a>
+          </div>
+        </article>
+
+        <article class="s-item" id="hogar-inteligente">
+          <span class="rule" data-reveal aria-hidden="true"></span>
+          <div class="s-item__head">
+            <h2 class="display s-item__name reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:servicios.hogar.titulo.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:servicios.hogar.titulo.2}}</span></span></h2>
+            <p class="s-price">{{t:comun.precio.asesoria}}<span>{{t:comun.precio.dispositivos}}</span></p>
+          </div>
+          <div class="s-item__body">
+            <p>{{t:servicios.hogar.texto.1}}</p>
+            <p>{{t:servicios.hogar.texto.2}}</p>
+          </div>
+        </article>
+
+        <article class="s-item" id="interiorismo">
+          <span class="rule" data-reveal aria-hidden="true"></span>
+          <div class="s-item__head">
+            <h2 class="display s-item__name reveal-lines" data-reveal><span class="mask"><span>{{t:comun.servicio.interiorismo}}</span></span></h2>
+            <p class="s-price">{{t:comun.precio.interiorismo}}</p>
+          </div>
+          <div class="s-item__body">
+            <p>{{t:servicios.interiorismo.texto}}</p>
+            <ul class="incl">
+              <li>{{t:servicios.interiorismo.incluye.1}}</li>
+              <li>{{t:servicios.interiorismo.incluye.2}}</li>
+              <li>{{t:servicios.interiorismo.incluye.3}}</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface surface--hondo">
+    <div class="wrap split">
+      <h2 class="display h2">{{t:servicios.condiciones.titulo}}</h2>
+      <ul class="s-terms" data-reveal>
+        <li style="--i:0"><span class="rule" aria-hidden="true"></span><p class="h3">{{t:comun.precio.sin_iva}}</p></li>
+        <li style="--i:1"><span class="rule" aria-hidden="true"></span><p class="h3 num">{{t:servicios.condiciones.adelanto.texto}}</p><p class="soft">{{t:servicios.condiciones.adelanto.nota}}</p></li>
+        <li style="--i:2"><span class="rule" aria-hidden="true"></span><p class="h3">{{t:servicios.condiciones.assessment}}</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="s-ground section surface surface--salvia" id="soporte-en-tierra">
+    <div class="wrap">
+      <span class="rule" data-reveal></span>
+      <div class="split">
+        <h2 class="display h2">{{t:servicios.soporte.titulo}}</h2>
+        <div>
+          <p class="display s-ground__say">{{t:servicios.soporte.frase}}</p>
+          <p>{{t:servicios.soporte.texto}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-cta section surface surface--tinta">
+    <div class="wrap">
+      <h2 class="display xl reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:comun.hablanos.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:comun.hablanos.2}}</span></span></h2>
+      <p class="lead soft">{{t:servicios.cierre.texto}}</p>
+      <a class="btn" href="{{url:contacto}}">{{t:comun.cta.assessment}}</a>
+    </div>
+  </section>
+
+</main>
+
+{{> pie}}

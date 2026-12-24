@@ -1,0 +1,47 @@
+{{> head}}
+<link rel="stylesheet" href="{{root}}css/contacto.css">
+</head>
+<body>
+
+{{> cabecera}}
+
+<main id="contenido">
+
+  <section class="c-main surface surface--tinta">
+    <div class="wrap">
+      <h1 class="display page-title reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:comun.hablanos.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:comun.hablanos.2}}</span></span></h1>
+
+      <div class="c-body">
+        <div class="c-ask" data-reveal>
+          <p class="lead soft">{{t:contacto.texto}}</p>
+          <p class="c-bubble"><span>{{t:comun.whatsapp.mensaje}}</span></p>
+          <a class="btn" href="{{whatsapp}}">{{t:comun.cta.whatsapp}}</a>
+        </div>
+
+        <ul class="c-channels" data-reveal>
+          <li style="--i:0">
+            <a class="c-channel" href="mailto:angel@hostiqsolutions.com">
+              <span class="c-channel__label">{{t:contacto.canal.correo}}</span>
+              <span class="c-channel__value">angel@hostiqsolutions.com</span>
+            </a>
+          </li>
+          <li style="--i:1">
+            <a class="c-channel" href="tel:+34602643035">
+              <span class="c-channel__label">{{t:contacto.canal.telefono}}</span>
+              <span class="c-channel__value num">+34 602 64 30 35</span>
+            </a>
+          </li>
+          <li style="--i:2">
+            <div class="c-channel">
+              <span class="c-channel__label">{{t:contacto.canal.donde}}</span>
+              <span class="c-channel__value">{{t:contacto.donde.ciudad}}<span class="c-channel__note">{{t:contacto.donde.nota}}</span></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{{> pie}}

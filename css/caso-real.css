@@ -1,0 +1,358 @@
+/* Caso real · estilos propios. Se carga después de site.css.
+   Momento de la página: línea de tiempo sobre tinta. El año queda fijado a la izquierda
+   mientras se lee su capítulo, la línea avanza con el scroll (componente .steps del
+   sistema) y cada cifra cuenta una vez al entrar. */
+
+/* 1. Hero ------------------------------------------------------------------- */
+
+.cr-hero {
+  padding-bottom: var(--hero-pb);
+}
+
+.cr-hero__body {
+  display: grid;
+  gap: 40px;
+  margin-top: var(--hero-gap);
+}
+
+.cr-hero__media .photo {
+  aspect-ratio: 3 / 2;
+}
+
+.cr-hero__media figcaption,
+.cr-step__photo figcaption,
+.cr-web__media figcaption,
+.ba figcaption {
+  margin-top: 14px;
+  font-size: var(--fs-small);
+  color: var(--fg-soft);
+}
+
+@media (min-width: 900px) {
+  /* La columna del texto nunca es más estrecha que su botón en una línea. */
+  .cr-hero__body {
+    grid-template-columns: minmax(min-content, 4fr) minmax(0, 8fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .cr-hero__body .btn {
+    white-space: nowrap;
+  }
+
+  .cr-hero__media .photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* 2. Línea de tiempo ---------------------------------------------------------- */
+
+.cr-time__head {
+  display: grid;
+  gap: 24px;
+  margin-bottom: clamp(56px, 8vw, 120px);
+}
+
+.cr-steps .step:not(:last-child) {
+  padding-bottom: clamp(64px, 10vw, 152px);
+}
+
+/* Fecha del capítulo. En móvil va en una línea; en escritorio el año crece y se fija. */
+.cr-step__when {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-h3);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--fg-soft);
+}
+
+.cr-step__when b {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.cr-step__body > .link {
+  margin-top: 20px;
+}
+
+.cr-step__body > p + p {
+  margin-top: 12px;
+}
+
+/* Cifras: reutilizan .stat del sistema, apiladas y a la medida de la columna. */
+.cr-figs {
+  display: grid;
+  gap: 0 clamp(24px, 4vw, 56px);
+  margin-top: clamp(24px, 3.5vw, 40px);
+}
+
+.cr-figs + p {
+  margin-top: 28px;
+}
+
+.cr-figs .stat {
+  display: block;
+  padding-block: 20px clamp(24px, 3vw, 36px);
+}
+
+.cr-figs .stat dt {
+  font-size: clamp(3rem, 8.5vw, 6.5rem);
+}
+
+.cr-figs .stat dd {
+  margin-top: 12px;
+  padding-bottom: 0;
+  max-width: 32em;
+  font-size: var(--fs-body);
+}
+
+@media (min-width: 560px) {
+  .cr-figs--pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cr-figs .stat--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.cr-step__photo {
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+.cr-step__photo .photo {
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 900px) {
+  .cr-step {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(32px, 5vw, 80px);
+  }
+
+  .cr-step__when {
+    position: sticky;
+    top: calc(var(--header-h) + 28px);
+    align-self: start;
+    margin-bottom: 0;
+  }
+
+  .cr-step__when b {
+    display: block;
+    margin-top: 6px;
+    font-size: clamp(4.5rem, 9vw, 8.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* 3. La web de reservas -------------------------------------------------------- */
+
+.cr-web__text {
+  display: grid;
+  gap: 24px;
+}
+
+.cr-web__media {
+  position: relative;
+  padding-bottom: 9%;
+}
+
+.cr-web__phone {
+  position: absolute;
+  right: 4%;
+  bottom: 44px;
+  width: 27%;
+}
+
+.cr-web__media figcaption {
+  max-width: 62%;
+}
+
+/* 4. Las habitaciones: comparador de recreación y foto real ---------------------
+   Sin JS se ven las dos imágenes enteras, una junto a otra, cada una con su etiqueta.
+   Con JS (clase .ba--live) se superponen y un input range mueve el corte. La
+   recreación nunca se estrecha por debajo de --min, el ancho de su etiqueta, para
+   que "Recreación" esté siempre a la vista. */
+
+.cr-rooms__head {
+  display: grid;
+  gap: 20px;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+/* La instrucción de arrastrar solo se enseña cuando el comparador funciona. */
+.cr-rooms__hint {
+  display: none;
+}
+
+.cr-rooms:has(.ba--live) .cr-rooms__hint {
+  display: inline;
+}
+
+.cr-rooms__grid {
+  display: grid;
+  gap: clamp(32px, 4vw, 56px);
+}
+
+@media (min-width: 800px) {
+  .cr-rooms__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ba__frame {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  overflow: hidden;
+  border-radius: var(--r-m);
+}
+
+.ba__img {
+  position: relative;
+}
+
+.ba__img img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.ba__tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: var(--r-s);
+  background: var(--lino);
+  color: var(--tinta);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ba__tag--rec {
+  background: var(--tinta);
+  color: var(--lino);
+}
+
+.ba__range,
+.ba__handle {
+  display: none;
+}
+
+.ba--live .ba__frame {
+  --cut: calc(var(--min, 108px) + (100% - var(--min, 108px)) * var(--v, 0.5));
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  box-shadow: var(--shadow);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ba--live .ba__img {
+  position: absolute;
+  inset: 0;
+}
+
+.ba--live .ba__img img {
+  pointer-events: none;
+}
+
+.ba--live .ba__img--before {
+  z-index: 1;
+  clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+}
+
+.ba--live .ba__img--after .ba__tag {
+  left: auto;
+  right: 10px;
+}
+
+/* El range es el control real: invisible, enfocable y manejable con las flechas. */
+.ba--live .ba__range {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ba--live .ba__handle {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--lino);
+}
+
+/* Tirador de 48 px con dos líneas de agarre */
+.ba--live .ba__handle::before,
+.ba--live .ba__handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.ba--live .ba__handle::before {
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  border: 2px solid var(--laton);
+  border-radius: 50%;
+  background: var(--lino);
+}
+
+.ba--live .ba__handle::after {
+  width: 8px;
+  height: 16px;
+  margin: -8px -4px;
+  border-inline: 1.5px solid var(--tinta);
+}
+
+.ba--live .ba__range:focus-visible + .ba__handle::before {
+  outline: 2px solid var(--laton);
+  outline-offset: 3px;
+}
+
+.ba--live .ba__frame:active .ba__handle::before {
+  transform: scale(0.92);
+}
+
+/* 5. Movimiento --------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Parallax suave dentro de la foto del hero y entre la web y su versión móvil */
+  .cr-hero__media .photo img {
+    transform: scale(1.12) translateY(calc((var(--p, 0.5) - 0.5) * -7%));
+  }
+
+  .cr-web__media .browser {
+    transform: translateY(calc((var(--p, 0.5) - 0.5) * -28px));
+  }
+
+  .cr-web__phone > .phone {
+    transform: translateY(calc((var(--p, 0.5) - 0.5) * -110px));
+  }
+
+  .ba--live .ba__handle::before {
+    transition: transform 0.2s var(--ease);
+  }
+}

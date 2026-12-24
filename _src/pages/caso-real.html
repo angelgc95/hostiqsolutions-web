@@ -1,0 +1,240 @@
+{{> head}}
+<link rel="stylesheet" href="{{root}}css/caso-real.css">
+<script src="{{root}}js/caso-real.js" defer></script>
+</head>
+<body>
+
+{{> cabecera}}
+
+<main id="contenido">
+
+  <section class="hero cr-hero surface">
+    <div class="wrap">
+      <h1 class="display hero__title reveal-lines" data-reveal>
+        <span class="line"><span class="mask" style="--i:0"><span>{{t:caso-real.hero.titulo.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:caso-real.hero.titulo.2}}</span></span></span>
+      </h1>
+      <div class="cr-hero__body">
+        <div class="hero__intro" data-reveal>
+          <p class="h3 num">{{t:caso-real.hero.cifras}}</p>
+          <p class="lead">{{t:caso-real.hero.texto}}</p>
+          <p class="soft">{{t:caso-real.hero.nota}}</p>
+          <a class="btn" href="{{url:contacto}}">{{t:comun.cta.assessment}}</a>
+        </div>
+        <figure class="cr-hero__media" data-scroll>
+          <div class="photo" data-reveal><img src="{{root}}img/IMG_0034.jpg" width="1600" height="1066" fetchpriority="high" alt="{{t:caso-real.hero.foto.alt}}"></div>
+          <figcaption>{{t:caso-real.hero.pie_foto}}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-time section surface surface--tinta">
+    <div class="wrap">
+      <div class="cr-time__head">
+        <h2 class="display xl">{{t:caso-real.cronologia.titulo}}</h2>
+        <p class="lead soft">{{t:caso-real.cronologia.texto}}</p>
+      </div>
+
+      <ol class="steps cr-steps">
+
+        <li class="step cr-step" data-scroll>
+          <span class="step__dot" aria-hidden="true"></span>
+          <div class="cr-step__when num"><span>{{t:caso-real.airbnb.cuando}}</span> <b>2022</b></div>
+          <div class="cr-step__body">
+            <h3 class="h3">{{t:caso-real.airbnb.titulo}}</h3>
+            <p>{{t:caso-real.airbnb.texto}}</p>
+            <dl class="cr-figs cr-figs--pairs">
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="758">758</span></dt>
+                <dd>{{t:caso-real.airbnb.reservas}}</dd>
+              </div>
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="1830">{{t:caso-real.airbnb.noches.cifra}}</span></dt>
+                <dd>{{t:caso-real.airbnb.noches.texto}}</dd>
+              </div>
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="514">514</span></dt>
+                <dd>{{t:caso-real.airbnb.resenas}}</dd>
+              </div>
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="4.52">{{t:comun.cifra.media_resenas}}</span></dt>
+                <dd>{{t:caso-real.airbnb.media}}</dd>
+              </div>
+            </dl>
+            <figure class="cr-step__photo">
+              <div class="photo" data-reveal><img src="{{root}}img/IMG_0346.jpg" width="1600" height="1066" loading="lazy" alt="{{t:caso-real.airbnb.foto.alt}}"></div>
+              <figcaption>{{t:caso-real.airbnb.pie_foto}}</figcaption>
+            </figure>
+          </div>
+        </li>
+
+        <li class="step cr-step" data-scroll>
+          <span class="step__dot" aria-hidden="true"></span>
+          <div class="cr-step__when num"><span>{{t:caso-real.assessment.cuando}}</span> <b>2025</b></div>
+          <div class="cr-step__body">
+            <h3 class="h3">{{t:caso-real.assessment.titulo}}</h3>
+            <dl class="cr-figs">
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="57.5">{{t:comun.cifra.ocupacion}}</span>{{t:comun.porcentaje}}</dt>
+                <dd>{{t:caso-real.assessment.ocupacion}}</dd>
+              </div>
+            </dl>
+            <p>{{t:caso-real.assessment.texto}}</p>
+          </div>
+        </li>
+
+        <li class="step cr-step" data-scroll>
+          <span class="step__dot" aria-hidden="true"></span>
+          <div class="cr-step__when num"><span>{{t:caso-real.lleno.cuando}}</span> <b>2025</b></div>
+          <div class="cr-step__body">
+            <h3 class="h3">{{t:caso-real.lleno.titulo}}</h3>
+            <dl class="cr-figs">
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="60">60</span> {{t:caso-real.lleno.cifra_resto}}</dt>
+                <dd>{{t:caso-real.lleno.noches}}</dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="step cr-step" data-scroll>
+          <span class="step__dot" aria-hidden="true"></span>
+          <div class="cr-step__when num"><span>{{t:caso-real.fotos.cuando}}</span> <b>2026</b></div>
+          <div class="cr-step__body">
+            <h3 class="h3">{{t:caso-real.fotos.titulo}}</h3>
+            <dl class="cr-figs">
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span>+<span data-count="70">70</span>{{t:comun.porcentaje}}</dt>
+                <dd>{{t:caso-real.fotos.subida}}</dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="step cr-step" data-scroll>
+          <span class="step__dot" aria-hidden="true"></span>
+          <div class="cr-step__when num"><span>{{t:caso-real.cobros.cuando}}</span> <b>2026</b></div>
+          <div class="cr-step__body">
+            <h3 class="h3">{{t:caso-real.cobros.titulo}}</h3>
+            <dl class="cr-figs cr-figs--pairs">
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span>+<span data-count="29">29</span>{{t:comun.porcentaje}}</dt>
+                <dd>{{t:caso-real.cobros.primavera}}</dd>
+              </div>
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span>+<span data-count="13">13</span>{{t:comun.porcentaje}}</dt>
+                <dd>{{t:caso-real.cobros.anual}}</dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="step cr-step" data-scroll>
+          <span class="step__dot" aria-hidden="true"></span>
+          <div class="cr-step__when num"><span>{{t:caso-real.cm.cuando}}</span> <b>2026</b></div>
+          <div class="cr-step__body">
+            <h3 class="h3">{{t:caso-real.cm.titulo}}</h3>
+            <p>{{t:caso-real.cm.texto}}</p>
+            <dl class="cr-figs cr-figs--pairs">
+              <div class="stat stat--wide" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="159">159</span></dt>
+                <dd>{{t:caso-real.cm.limpiezas}}</dd>
+              </div>
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="2">2</span></dt>
+                <dd>{{t:caso-real.cm.limpiadoras}}</dd>
+              </div>
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="104">104</span></dt>
+                <dd>{{t:caso-real.cm.checklists}}</dd>
+              </div>
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="1530">{{t:caso-real.cm.comprobaciones.cifra}}</span></dt>
+                <dd>{{t:caso-real.cm.comprobaciones.texto}}</dd>
+              </div>
+              <div class="stat" data-reveal>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="61">61</span></dt>
+                <dd>{{t:caso-real.cm.minutos}}</dd>
+              </div>
+            </dl>
+            <a class="link" href="{{url:cleaner-manager}}">{{t:comun.enlace.cleaner_manager}}</a>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <section class="cr-web section surface surface--salvia">
+    <div class="wrap split">
+      <div class="cr-web__text">
+        <h2 class="display h2">{{t:caso-real.web.titulo}}</h2>
+        <p class="lead">{{t:caso-real.web.texto}}</p>
+      </div>
+      <figure class="cr-web__media" data-scroll>
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true"></div>
+          <img src="{{root}}img/hba-web.jpg" width="1600" height="1000" loading="lazy" alt="{{t:comun.img.hba_web}}">
+        </div>
+        <div class="cr-web__phone">
+          <div class="phone"><img src="{{root}}img/hba-web-movil.jpg" width="520" height="1106" loading="lazy" alt="{{t:comun.img.hba_web_movil}}"></div>
+        </div>
+        <figcaption>{{t:caso-real.web.pie_foto}}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cr-rooms section surface surface--hondo">
+    <div class="wrap">
+      <div class="cr-rooms__head">
+        <h2 class="display h2">{{t:caso-real.habitaciones.titulo}}</h2>
+        <p class="lead soft"><span class="cr-rooms__hint">{{t:caso-real.habitaciones.arrastra}} </span>{{t:caso-real.habitaciones.texto}}</p>
+      </div>
+      <div class="cr-rooms__grid">
+        <figure class="ba" data-ba>
+          <div class="ba__frame">
+            <div class="ba__img ba__img--before">
+              <img src="{{root}}img/IMG_9966-before.jpg" width="1200" height="799" loading="lazy" draggable="false" alt="{{t:caso-real.habitaciones.room2.antes.alt}}">
+              <span class="ba__tag ba__tag--rec">{{t:caso-real.habitaciones.recreacion}}</span>
+            </div>
+            <div class="ba__img ba__img--after">
+              <img src="{{root}}img/IMG_9966-after.jpg" width="1200" height="799" loading="lazy" draggable="false" alt="{{t:caso-real.habitaciones.room2.despues.alt}}">
+              <span class="ba__tag">{{t:caso-real.habitaciones.foto_real}}</span>
+            </div>
+            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="{{t:caso-real.habitaciones.room2.aria}}" data-valuetext="{{t:caso-real.habitaciones.valor}}">
+            <span class="ba__handle" aria-hidden="true"></span>
+          </div>
+          <figcaption>{{t:caso-real.habitaciones.room2.pie}}</figcaption>
+        </figure>
+        <figure class="ba" data-ba>
+          <div class="ba__frame">
+            <div class="ba__img ba__img--before">
+              <img src="{{root}}img/IMG_0269-before.jpg" width="1200" height="799" loading="lazy" draggable="false" alt="{{t:caso-real.habitaciones.room1.antes.alt}}">
+              <span class="ba__tag ba__tag--rec">{{t:caso-real.habitaciones.recreacion}}</span>
+            </div>
+            <div class="ba__img ba__img--after">
+              <img src="{{root}}img/IMG_0269-after.jpg" width="1200" height="799" loading="lazy" draggable="false" alt="{{t:caso-real.habitaciones.room1.despues.alt}}">
+              <span class="ba__tag">{{t:caso-real.habitaciones.foto_real}}</span>
+            </div>
+            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="{{t:caso-real.habitaciones.room1.aria}}" data-valuetext="{{t:caso-real.habitaciones.valor}}">
+            <span class="ba__handle" aria-hidden="true"></span>
+          </div>
+          <figcaption>{{t:caso-real.habitaciones.room1.pie}}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact section surface surface--tinta">
+    <div class="wrap">
+      <h2 class="display xl reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:comun.hablanos.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:comun.hablanos.2}}</span></span></h2>
+      <p class="lead soft">{{t:caso-real.cierre.texto}}</p>
+      <div class="contact__actions">
+        <a class="btn" href="{{url:contacto}}">{{t:comun.cta.assessment}}</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{{> pie}}

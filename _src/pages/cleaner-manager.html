@@ -1,0 +1,111 @@
+{{> head}}
+<link rel="stylesheet" href="{{root}}css/cleaner-manager.css">
+</head>
+<body>
+
+{{> cabecera}}
+
+<main id="contenido">
+
+  <section class="hero cm-hero surface">
+    <div class="wrap">
+      <h1 class="display hero__title reveal-lines" data-reveal>
+        <span class="line"><span class="mask" style="--i:0"><span>{{t:cleaner-manager.hero.titulo.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:cleaner-manager.hero.titulo.2}}</span></span></span>
+      </h1>
+      <div class="hero__intro cm-hero__body" data-reveal>
+        <p class="display cm-hero__say">{{t:cleaner-manager.hero.frase}}</p>
+        <div class="cm-hero__cta">
+          <p class="lead soft">{{t:cleaner-manager.hero.texto}}</p>
+          <a class="btn" href="{{url:contacto}}">{{t:comun.cta.assessment}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cm-stage surface surface--tinta" aria-label="{{t:cleaner-manager.pantallas.aria}}">
+    <div class="cm-stage__track" data-scroll>
+      <div class="cm-stage__pin">
+        <div class="wrap cm-stage__in">
+          <figure class="cm-cal" data-reveal>
+            <div class="browser">
+              <div class="browser__bar" aria-hidden="true"></div>
+              <div class="cm-cal__pan" tabindex="0">
+                <img src="{{root}}img/app-cm-calendario.jpg" width="1396" height="368" fetchpriority="high" alt="{{t:cleaner-manager.pantallas.calendario.alt}}">
+              </div>
+            </div>
+            <figcaption>{{t:cleaner-manager.pantallas.calendario.pie}}</figcaption>
+          </figure>
+          <figure class="cm-proof">
+            <div class="browser">
+              <img src="{{root}}img/app-cm-proof.jpg" width="788" height="780" alt="{{t:cleaner-manager.pantallas.resumen.alt}}">
+            </div>
+            <figcaption>{{t:cleaner-manager.pantallas.resumen.pie}}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface">
+    <div class="wrap split">
+      <h2 class="display h2 split__sticky">{{t:cleaner-manager.ganas.titulo}}</h2>
+      <div>
+        <ul class="cm-gains">
+          <li data-reveal>
+            <span class="rule" aria-hidden="true"></span>
+            <h3 class="h3">{{t:cleaner-manager.ganas.1.titulo}}</h3>
+            <p>{{t:cleaner-manager.ganas.1.texto}}</p>
+          </li>
+          <li data-reveal>
+            <span class="rule" aria-hidden="true"></span>
+            <h3 class="h3">{{t:cleaner-manager.ganas.2.titulo}}</h3>
+            <p>{{t:cleaner-manager.ganas.2.texto}}</p>
+          </li>
+        </ul>
+        <a class="link" href="{{url:caso-real}}">{{t:comun.enlace.caso}}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ground section surface surface--salvia">
+    <div class="wrap">
+      <span class="rule" data-reveal></span>
+      <div class="split">
+        <h2 class="display h2">{{t:cleaner-manager.incidencias.titulo}}</h2>
+        <div>
+          <p class="display ground__say">{{t:cleaner-manager.incidencias.frase}}</p>
+          <p>{{t:cleaner-manager.incidencias.texto}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface surface--hondo">
+    <div class="wrap">
+      <div class="services-head">
+        <h2 class="display h2">{{t:cleaner-manager.contratar.titulo}}</h2>
+      </div>
+      <ul class="services" data-reveal>
+        <li style="--i:0"><a class="service" href="{{url:servicios}}#operations-optimization">
+          <h3 class="h3 service__name">{{t:comun.servicio.operations}}</h3>
+          <p class="service__desc">{{t:cleaner-manager.contratar.texto}}</p>
+          <p class="service__price">{{t:comun.precio.presupuesto}}<span>{{t:comun.precio.tras_assessment}}</span></p>
+        </a></li>
+      </ul>
+      <p class="small soft cm-product">{{t:cleaner-manager.contratar.precio_producto}} <span class="pending">{{t:comun.pendiente}}</span></p>
+    </div>
+  </section>
+
+  <section class="contact section surface surface--tinta">
+    <div class="wrap">
+      <h2 class="display xl reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:comun.hablanos.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:comun.hablanos.2}}</span></span></h2>
+      <p class="lead soft">{{t:cleaner-manager.cierre.texto}}</p>
+      <div class="contact__actions">
+        <a class="btn" href="{{url:contacto}}">{{t:comun.cta.assessment}}</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{{> pie}}
