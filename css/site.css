@@ -17,14 +17,14 @@
 /* 1. Tipografías y tokens ------------------------------------------------- */
 
 /* Cambiar de tipografía: estos dos bloques @font-face y las dos variables --font-*.
-   Cada familia es un único woff2 variable servido por Fontshare. No se añaden los
-   formatos de reserva (woff, ttf) que ofrece su CSS: no son el mismo fichero y, si el
-   woff2 falla, pintan el texto en un peso que no es. Así, si falla, entra la letra del
-   sistema con el peso correcto. Antes de publicar conviene alojar los dos woff2 en el
-   propio dominio y apuntar aquí a ellos. */
+   Cada familia es un único woff2 variable, el oficial de Fontshare, alojado en /fonts/
+   (la licencia ITF FFL permite alojarlo; no permite modificarlo ni recortarlo). No se
+   añaden formatos de reserva (woff, ttf): no son el mismo fichero y, si el woff2 falla,
+   pintan el texto en un peso que no es. Así, si falla, entra la letra del sistema con
+   el peso correcto. */
 @font-face {
   font-family: "Clash Display";
-  src: url("https://cdn.fontshare.com/wf/DK2FOA46SRWJ5HXWWU5TK4N4CMHYD236/FPEAXZZSH5L2K5MTJFRIWD2MC32IJMN3/THOOS4VOCKT7H2XEB27NQDYM2NYS4AAR.woff2") format("woff2");
+  src: url("../fonts/clash-display.woff2") format("woff2");
   font-weight: 200 700;
   font-style: normal;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: "General Sans";
-  src: url("https://cdn.fontshare.com/wf/LHQJ5KSAL7VGAEIDSTEXCCOIUKFLT2I6/GW57XUEG4ZBVMLZZTQZTGYPROITRRQ5W/JA3IZUEMJ2J6WWT2OQVJOAWDXO3YL4YG.woff2") format("woff2");
+  src: url("../fonts/general-sans.woff2") format("woff2");
   font-weight: 200 700;
   font-style: normal;
   font-display: swap;
