@@ -1,175 +1,63 @@
 {{> head}}
+<style>
+  .holding {
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: clamp(24px, 5vw, 64px);
+    background: var(--lino);
+  }
+
+  .holding__brand {
+    color: var(--tinta);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -.04em;
+  }
+
+  .holding__main {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: clamp(14px, 3vh, 30px);
+    padding-block: 16px 40px;
+    text-align: center;
+  }
+
+  .holding__picture {
+    display: block;
+    width: min(100%, 29rem, 56vh);
+    overflow: hidden;
+    border-radius: 24px;
+  }
+
+  .holding__picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .holding__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.375rem, 7vw, 5.5rem);
+    font-weight: 600;
+    letter-spacing: -.04em;
+    word-spacing: .06em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+</style>
 </head>
-<body>
-
-{{> cabecera}}
-
-<main id="contenido">
-
-  <section class="hero surface">
-    <div class="wrap">
-      <h1 class="display hero__title reveal-lines" data-reveal>
-        <span class="line"><span class="mask" style="--i:0"><span>{{t:index.hero.titulo.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:index.hero.titulo.2}}</span></span></span>
-        <span class="line"><span class="mask" style="--i:2"><span>{{t:index.hero.titulo.3}}</span></span> <span class="mask" style="--i:3"><span>{{t:index.hero.titulo.4}}</span></span></span>
-      </h1>
-      <div class="hero__body">
-        <div class="hero__intro" data-reveal>
-          <p class="lead soft">{{t:index.hero.texto}}</p>
-          <a class="btn" href="#contacto">{{t:comun.cta.assessment}}</a>
-        </div>
-        <figure class="hero__stage" data-reveal>
-          <div class="hero__layers" data-scroll>
-            <div class="browser hero__browser">
-              <div class="browser__bar" aria-hidden="true"></div>
-              <img src="{{root}}img/hba-web.jpg" width="1600" height="1000" fetchpriority="high" alt="{{t:comun.img.hba_web}}">
-            </div>
-            <div class="hero__phone">
-              <div class="phone"><img src="{{root}}img/hba-web-movil.jpg" width="520" height="1106" alt="{{t:comun.img.hba_web_movil}}"></div>
-            </div>
-          </div>
-          <figcaption>{{t:index.hero.pie_foto}}</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="not-agency section surface surface--tinta">
-    <div class="wrap">
-      <h2 class="display xl">{{t:index.gestora.titulo}}</h2>
-      <dl class="compare">
-        <div class="compare__side compare__side--them" data-reveal>
-          <dt><span class="share" aria-hidden="true"><span class="share__keep"></span><span class="share__cut"></span></span>{{t:index.gestora.ellos.nombre}}</dt>
-          <dd class="h3 num">{{t:index.gestora.ellos.texto}}</dd>
-        </div>
-        <div class="compare__side compare__side--us" data-reveal>
-          <dt><span class="share" aria-hidden="true"><span class="share__keep"></span></span>{{t:index.gestora.hostiq.nombre}}</dt>
-          <dd class="h3">{{t:index.gestora.hostiq.texto}}</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="how section surface">
-    <div class="wrap split">
-      <h2 class="display h2 split__sticky">{{t:index.pasos.titulo}}</h2>
-      <div>
-        <ol class="steps">
-          <li class="step" data-scroll>
-            <span class="step__dot" aria-hidden="true"></span>
-            <h3 class="h3"><span class="step__n num">1.</span> {{t:index.pasos.1.titulo}}</h3>
-            <p>{{t:index.pasos.1.texto}}</p>
-          </li>
-          <li class="step" data-scroll>
-            <span class="step__dot" aria-hidden="true"></span>
-            <h3 class="h3"><span class="step__n num">2.</span> {{t:comun.servicio.listing}}</h3>
-            <p>{{t:index.pasos.2.texto}}</p>
-          </li>
-          <li class="step" data-scroll>
-            <span class="step__dot" aria-hidden="true"></span>
-            <h3 class="h3"><span class="step__n num">3.</span> {{t:index.pasos.3.titulo}}</h3>
-            <p>{{t:index.pasos.3.texto}}</p>
-          </li>
-        </ol>
-        <a class="btn" href="#contacto">{{t:comun.cta.assessment}}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section surface surface--hondo">
-    <div class="wrap">
-      <div class="services-head">
-        <h2 class="display h2">{{t:index.servicios.titulo}}</h2>
-        <p class="small soft">{{t:comun.precio.sin_iva}}</p>
-      </div>
-      <ul class="services" data-reveal>
-        <li style="--i:0"><a class="service" href="{{url:servicios}}#assessment">
-          <h3 class="h3 service__name">{{t:comun.servicio.assessment}}</h3>
-          <p class="service__desc">{{t:index.servicios.assessment.texto}}</p>
-          <p class="service__price">{{t:comun.precio.entrada}}<span>{{t:comun.precio.incluye_operations}}</span></p>
-        </a></li>
-        <li style="--i:1"><a class="service" href="{{url:servicios}}#listing-optimization">
-          <h3 class="h3 service__name">{{t:comun.servicio.listing}}</h3>
-          <p class="service__desc">{{t:index.servicios.listing.texto}}</p>
-        </a></li>
-        <li style="--i:2"><a class="service" href="{{url:servicios}}#operations-optimization">
-          <h3 class="h3 service__name">{{t:comun.servicio.operations}}</h3>
-          <p class="service__desc">{{t:index.servicios.operations.texto}}</p>
-          <p class="service__price">{{t:comun.precio.con_assessment}}<span>{{t:comun.precio.incluido_entrada}}</span></p>
-        </a></li>
-        <li style="--i:3"><a class="service" href="{{url:servicios}}#mantenimiento-y-mejoras">
-          <h3 class="h3 service__name">{{t:comun.servicio.mantenimiento}}</h3>
-          <p class="service__desc">{{t:index.servicios.mantenimiento.texto}}</p>
-          <p class="service__price">{{t:comun.precio.por_trabajo}}<span>{{t:index.servicios.mantenimiento.nota}}</span></p>
-        </a></li>
-        <li style="--i:4"><a class="service" href="{{url:servicios}}#hogar-inteligente">
-          <h3 class="h3 service__name">{{t:comun.servicio.hogar}}</h3>
-          <p class="service__desc">{{t:index.servicios.hogar.texto}}</p>
-          <p class="service__price">{{t:comun.precio.asesoria}}<span>{{t:comun.precio.dispositivos}}</span></p>
-        </a></li>
-        <li style="--i:5"><a class="service" href="{{url:servicios}}#interiorismo">
-          <h3 class="h3 service__name">{{t:comun.servicio.interiorismo}}</h3>
-          <p class="service__desc">{{t:index.servicios.interiorismo.texto}}</p>
-        </a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="ground section surface surface--salvia">
-    <div class="wrap">
-      <span class="rule" data-reveal></span>
-      <div class="split">
-        <h2 class="display h2">{{t:index.soporte.titulo}}</h2>
-        <div>
-          <p class="display ground__say">{{t:index.soporte.frase}}</p>
-          <p>{{t:index.soporte.texto}}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case section surface">
-    <div class="wrap">
-      <div class="split">
-        <div class="case__text">
-          <h2 class="display h2">{{t:index.caso.titulo}}</h2>
-          <p class="lead soft">{{t:index.caso.texto}}</p>
-        </div>
-        <figure class="case__media" data-scroll>
-          <div class="photo photo--main" data-reveal><img src="{{root}}img/room-2.jpg" width="1400" height="932" loading="lazy" alt="{{t:index.caso.foto.alt}}"></div>
-          <div class="photo photo--detail" data-reveal><img src="{{root}}img/room-2-detalle.jpg" width="1000" height="666" loading="lazy" alt="{{t:index.caso.detalle.alt}}"></div>
-          <figcaption>{{t:index.caso.pie_foto}}</figcaption>
-        </figure>
-      </div>
-      <dl class="stats">
-        <div class="stat" data-reveal>
-          <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="758">758</span></dt>
-          <dd>{{t:index.caso.reservas}}</dd>
-        </div>
-        <div class="stat" data-reveal>
-          <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="514">514</span></dt>
-          <dd>{{t:index.caso.resenas}} <span data-count="4.52">{{t:comun.cifra.media_resenas}}</span></dd>
-        </div>
-        <div class="stat" data-reveal>
-          <dt><span class="rule rule--laton" aria-hidden="true"></span>+<span data-count="70">70</span>{{t:comun.porcentaje}}</dt>
-          <dd>{{t:index.caso.subida}}</dd>
-        </div>
-      </dl>
-      <a class="link" href="{{url:caso-real}}">{{t:comun.enlace.caso}}</a>
-    </div>
-  </section>
-
-  <section class="contact section surface surface--tinta" id="contacto">
-    <div class="wrap">
-      <h2 class="display xl reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:comun.hablanos.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:comun.hablanos.2}}</span></span></h2>
-      <p class="lead soft">{{t:index.contacto.texto}}</p>
-      <div class="contact__actions">
-        <a class="btn" href="{{whatsapp}}">{{t:comun.cta.whatsapp}}</a>
-        <a class="link" href="mailto:angel@hostiqsolutions.com">angel@hostiqsolutions.com</a>
-      </div>
-      <p class="contact__phone small soft num">{{t:index.contacto.telefono}} <a href="tel:+34602643035">+34 602 64 30 35</a></p>
-    </div>
-  </section>
-
-</main>
-
-{{> pie}}
+<body class="holding">
+  <header class="holding__brand">Hostiq Solutions</header>
+  <main class="holding__main" id="contenido">
+    <picture class="holding__picture">
+      <source media="(prefers-reduced-motion: reduce)" srcset="{{root}}img/cactus-en-construccion.jpg">
+      <img src="{{root}}img/cactus-en-construccion.gif" width="480" height="480" alt="{{t:.holding.alt}}" fetchpriority="high">
+    </picture>
+    <h1 class="holding__title" lang="en">Just getting there</h1>
+  </main>
+</body>
+</html>
