@@ -16,6 +16,8 @@ const TABLA = {
   estado:      ['mantenimiento', 'interiorismo'],
 };
 const NOTAS = { malaga: null, costa: 'bajo-consulta', fuera: 'a-distancia' };
+/* Cleaner Manager es una app: se usa igual en cualquier zona y no lleva nota */
+const SIN_NOTA = { servicio: CM, segundo: 'operations', nota: null };
 /* Lo que cambia fuera de la Costa del Sol, donde no se trabaja en persona */
 const FUERA = {
   lejos:       { servicio: 'operations', segundo: CM, nota: 'a-distancia' },
@@ -26,7 +28,7 @@ const FUERA = {
 let casos = 0;
 for (const [problema, [servicio, segundo]] of Object.entries(TABLA)) {
   for (const [zona, nota] of Object.entries(NOTAS)) {
-    const esperado = zona === 'fuera' && FUERA[problema] || { servicio, segundo, nota };
+    const esperado = problema === 'limpiezas' ? SIN_NOTA : zona === 'fuera' && FUERA[problema] || { servicio, segundo, nota };
     assert.deepStrictEqual(recomendar(problema, zona), esperado, `${problema} ${zona}`);
     casos++;
   }

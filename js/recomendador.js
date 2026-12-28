@@ -18,6 +18,8 @@ var NOTAS = { malaga: null, costa: 'bajo-consulta', fuera: 'a-distancia' };
 function recomendar(problema, zona) {
   if (!Object.hasOwn(PROBLEMAS, problema) || !Object.hasOwn(NOTAS, zona)) return null;
   var servicio = PROBLEMAS[problema][0], segundo = PROBLEMAS[problema][1], nota = NOTAS[zona];
+  /* Cleaner Manager es una app: la zona de trabajo en persona no le afecta. */
+  if (servicio === 'cleaner-manager') nota = null;
   if (zona === 'fuera') {
     /* Los arreglos y la ejecución del interiorismo solo se hacen en persona. */
     if (problema === 'estado') return { servicio: null, segundo: null, nota: 'sin-cobertura' };
