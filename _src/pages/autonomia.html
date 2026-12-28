@@ -1,0 +1,104 @@
+{{> head}}
+<link rel="stylesheet" href="{{root}}css/pilares.css">
+</head>
+<body>
+
+{{> cabecera}}
+
+<main id="contenido">
+
+  <section class="page-hero p-hero surface">
+    <div class="wrap">
+      <h1 class="display page-title reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:autonomia.hero.titulo.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:autonomia.hero.titulo.2}}</span></span> <span class="mask" style="--i:2"><span>{{t:autonomia.hero.titulo.3}}</span></span> <span class="mask" style="--i:3"><span>{{t:autonomia.hero.titulo.4}}</span></span></h1>
+      <div class="p-hero__body">
+        <p class="h3 p-hero__name">{{t:comun.pilar.autonomia}}</p>
+        <div class="hero__intro" data-reveal>
+          <p class="lead soft">{{t:autonomia.hero.texto}}</p>
+          <a class="btn" href="{{cta}}">{{t:comun.cta.solucion}}</a>
+        </div>
+      </div>
+      <figure class="p-media">
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true"></div>
+          <div class="pan" tabindex="0" data-scroll>
+            <img src="{{root}}img/app-cm-calendario.jpg" width="1396" height="368" fetchpriority="high" alt="{{t:cleaner-manager.pantallas.calendario.alt}}">
+          </div>
+        </div>
+        <figcaption>{{t:cleaner-manager.pantallas.calendario.pie}}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section surface surface--hondo">
+    <div class="wrap">
+      <h2 class="display h2">{{t:autonomia.problemas.titulo}}</h2>
+      <ul class="services p-list" data-reveal>
+        <li style="--i:0"><a class="service" href="{{url:cleaner-manager}}">
+          <h3 class="h3 service__name">{{t:autonomia.problema.1.titulo}}</h3>
+          <p class="service__desc">{{t:autonomia.problema.1.texto}}</p>
+          <p class="service__with">{{t:comun.menu.cleaner_manager}}</p>
+        </a></li>
+        <li style="--i:1"><a class="service" href="{{url:servicios}}#operations-optimization">
+          <h3 class="h3 service__name">{{t:autonomia.problema.2.titulo}}</h3>
+          <p class="service__desc">{{t:autonomia.problema.2.texto}}</p>
+          <p class="service__with">{{t:comun.servicio.operations}}</p>
+        </a></li>
+        <li style="--i:2"><a class="service" href="{{url:cleaner-manager}}">
+          <h3 class="h3 service__name">{{t:autonomia.problema.3.titulo}}</h3>
+          <p class="service__desc">{{t:autonomia.problema.3.texto}}</p>
+          <p class="service__with">{{t:comun.menu.cleaner_manager}}</p>
+        </a></li>
+      </ul>
+      <p class="lead p-more">{{t:autonomia.hogar}}</p>
+      <a class="link" href="{{url:servicios}}#hogar-inteligente">{{t:comun.enlace.ver}} {{t:comun.servicio.hogar}}</a>
+    </div>
+  </section>
+
+  <section class="section surface surface--salvia">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="display h2">{{t:index.caso.titulo}}</h2>
+        <div class="p-proof__text">
+          <p class="lead">{{t:comun.caso.texto}}</p>
+          <p>{{t:autonomia.prueba.texto}}</p>
+        </div>
+      </div>
+      <dl class="stats">
+        <div class="stat" data-reveal>
+          <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="158">158</span></dt>
+          <dd>{{t:caso-real.cm.limpiezas}}</dd>
+        </div>
+        <div class="stat" data-reveal>
+          <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="104">104</span></dt>
+          <dd>{{t:caso-real.cm.checklists}}</dd>
+        </div>
+        <div class="stat" data-reveal>
+          <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="61">61</span></dt>
+          <dd>{{t:autonomia.prueba.minutos}}</dd>
+        </div>
+      </dl>
+      <a class="link" href="{{url:caso-real}}">{{t:comun.enlace.caso}}</a>
+    </div>
+  </section>
+
+  <section class="section surface">
+    <div class="wrap">
+      <h2 class="display h2">{{t:comun.otras}}</h2>
+      <ul class="services p-list" data-reveal>
+        <li style="--i:0"><a class="service" href="{{url:rentabilidad}}">
+          <h3 class="h3 service__name">{{t:comun.pilar.rentabilidad}}</h3>
+          <p class="service__desc">{{t:comun.pilar.rentabilidad.frase}}</p>
+        </a></li>
+        <li style="--i:1"><a class="service" href="{{url:propiedad}}">
+          <h3 class="h3 service__name">{{t:comun.pilar.propiedad}}</h3>
+          <p class="service__desc">{{t:comun.pilar.propiedad.frase}}</p>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  {{> cierre}}
+
+</main>
+
+{{> pie}}

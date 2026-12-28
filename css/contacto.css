@@ -2,13 +2,6 @@
    Momento propio: el mensaje de WhatsApp que el botón deja escrito aparece
    como un globo y se escribe solo, una vez, al cargar. */
 
-/* Cabecera de página (mismo patrón en assessment.css y servicios.css) */
-.page-title {
-  font-size: var(--fs-hero);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-}
-
 .c-main {
   padding-block: clamp(20px, 4.5vw, 64px) clamp(64px, 9vw, 128px);
 }

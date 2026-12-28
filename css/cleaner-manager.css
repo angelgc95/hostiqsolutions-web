@@ -1,7 +1,7 @@
 /* Cleaner Manager · estilos propios. Se carga después de site.css.
    Momento de la página: en escritorio las pantallas reales quedan fijadas y el resumen
-   de una limpieza sube y pisa el calendario; en móvil estrecho el calendario se recorre en
-   horizontal al hacer scroll y el resumen sube a su sitio. Todo va ligado a --p, que pone site.js en [data-scroll]. */
+   de una limpieza sube y pisa el calendario; en móvil y tableta el calendario se recorre en
+   horizontal al hacer scroll (.pan, en site.css) y el resumen sube a su sitio. Todo va ligado a --p, que pone site.js en [data-scroll]. */
 
 /* 1. Hero ------------------------------------------------------------------- */
 
@@ -11,12 +11,6 @@
 
 .cm-hero__body {
   margin-top: var(--hero-gap);
-}
-
-.cm-hero__say {
-  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
-  line-height: 1.06;
-  max-width: 17em;
 }
 
 .cm-hero__cta {
@@ -36,9 +30,8 @@
 }
 
 /* 2. Pantallas reales --------------------------------------------------------
-   Sin JS o con movimiento reducido: una debajo de otra, enteras. Por debajo de 560 px
-   el calendario va al triple del ancho dentro de su marco y se desplaza con el dedo o
-   con el teclado. Ninguna captura se pinta más ancha que sus píxeles reales
+   Sin JS o con movimiento reducido: una debajo de otra, enteras. El calendario usa .pan,
+   de site.css. Ninguna captura se pinta más ancha que sus píxeles reales
    (calendario 1396 px, resumen 788 px). */
 
 .cm-stage {
@@ -51,25 +44,6 @@
   gap: 40px;
 }
 
-.cm-stage figcaption {
-  margin-top: 14px;
-  max-width: 34em;
-  color: var(--fg-soft);
-  font-size: var(--fs-small);
-}
-
-.cm-cal__pan {
-  container-type: inline-size;
-}
-
-.cm-cal__pan img {
-  max-width: 1396px;
-}
-
-.cm-cal__pan:focus-visible {
-  outline-offset: -3px;
-}
-
 .cm-proof {
   width: min(100%, 520px);
   margin-left: auto;
@@ -79,23 +53,91 @@
   max-width: 788px;
 }
 
-@media (max-width: 559px) {
-  .cm-cal__pan {
-    overflow-x: auto;
-  }
-
-  .cm-cal__pan img {
-    width: 300%;
-  }
-}
-
 @media (min-width: 900px) {
   .cm-proof {
     width: min(40%, 520px);
   }
 }
 
-/* 3. Lo que ganas ------------------------------------------------------------ */
+/* Desde 900 px manda la escena fijada: aquí el calendario va entero, sin desplazarse. */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .pan,
+  .js .pan {
+    overflow: visible;
+    direction: ltr;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .pan img,
+  .js .pan img {
+    width: 100%;
+    padding-left: 0;
+    transform: none;
+  }
+}
+
+/* 3. Las ocho funciones, en tres momentos --------------------------------------
+   Texto a un lado y capturas de móvil al otro. Ninguna captura pasa de la mitad de sus píxeles
+   (761 y 1002 px), más el borde del marco. */
+
+.cm-story h2 + .lead {
+  margin-top: 28px;
+}
+
+.cm-story .lead + .link {
+  margin-top: 12px;
+}
+
+.cm-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+}
+
+.cm-story h2 ~ .cm-pair {
+  margin-top: clamp(64px, 9vw, 128px);
+}
+
+.cm-pair .steps,
+.cm-pair .cm-gains {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.cm-story figure {
+  width: min(100%, 382px);
+}
+
+.cm-story .cm-horas {
+  width: min(100%, 503px);
+}
+
+.cm-shots {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .cm-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .cm-pair > figure {
+    justify-self: end;
+  }
+
+  .cm-pair--flip > .cm-shots {
+    order: -1;
+  }
+
+  /* La misma escala que la de horas también cuando la columna es más estrecha: 761 / 1002. */
+  .cm-story .cm-gastos {
+    width: min(76%, 382px);
+  }
+}
+
+/* 4. Lista con línea: las funciones y cómo empezar -------------------------------- */
 
 .cm-gains {
   border-bottom: 1px solid var(--rule);
@@ -112,16 +154,19 @@
 }
 
 .cm-gains p {
-  margin-top: 10px;
+  margin-top: 12px;
   color: var(--fg-soft);
-  font-size: var(--fs-lead);
 }
 
-.cm-gains + .link {
+.cm-gains li .link {
   margin-top: 16px;
 }
 
-/* 4. Movimiento --------------------------------------------------------------- */
+.cm-gains li .btn {
+  margin-top: 24px;
+}
+
+/* 5. Movimiento --------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
   /* Entrada: el calendario se descubre de izquierda a derecha */
@@ -142,17 +187,6 @@
 
     .js .cm-proof {
       transform: translateY(calc((1 - var(--t)) * 48px));
-    }
-  }
-
-  /* Móvil estrecho: además, el calendario se recorre de lunes a domingo */
-  @media (max-width: 559px) {
-    .js .cm-cal__pan {
-      overflow: hidden;
-    }
-
-    .js .cm-cal__pan img {
-      transform: translateX(calc(var(--t) * (100cqw - 100%)));
     }
   }
 

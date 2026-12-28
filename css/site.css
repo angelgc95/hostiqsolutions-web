@@ -9,7 +9,7 @@
    6. Cabecera y menú
    7. Pie
    8. Componentes (máscara de líneas, marcos, foto, comparación, pasos,
-      lista de servicios, cifras)
+      lista de servicios, cifras, lista de qué incluye, frase grande)
    9. Inicio
    10. Movimiento (estados de entrada, scroll, transición entre páginas)
    ========================================================================== */
@@ -84,7 +84,7 @@
 
 @media (min-width: 768px) {
   :root {
-    --fs-hero: clamp(3.5rem, 7.2vw, 6.75rem);
+    --fs-hero: clamp(3.5rem, 7.2vw, 6.45rem);
   }
 }
 
@@ -138,6 +138,7 @@ main > :last-child {
 h1,
 h2,
 h3,
+h4,
 p,
 dl,
 dd,
@@ -157,6 +158,14 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+figcaption {
+  margin-top: 14px;
+  max-width: 34em;
+  color: var(--fg-soft);
+  font-size: var(--fs-small);
+  text-wrap: balance;
 }
 
 a {
@@ -210,6 +219,7 @@ a {
   font-size: var(--fs-h3);
   line-height: 1.12;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .lead {
@@ -281,6 +291,11 @@ p {
   --sweep: var(--salvia-honda);
 }
 
+/* Sobre salvia el latón no contrasta. */
+.surface--salvia :focus-visible {
+  outline-color: var(--lino);
+}
+
 /* Dos columnas: titular a la izquierda, contenido a la derecha. */
 .split {
   display: grid;
@@ -315,7 +330,7 @@ p {
 
 /* 5. Botón y enlaces -------------------------------------------------------- */
 
-/* Único CTA del sitio: fondo tinta, texto lino, borde latón.
+/* Botón del sitio: fondo tinta, texto lino, borde latón.
    Al pasar o enfocar, un relleno salvia barre de izquierda a derecha. */
 .btn {
   position: relative;
@@ -362,15 +377,6 @@ p {
   padding: 8px 18px;
   font-size: 0.9375rem;
   white-space: nowrap;
-}
-
-/* Móvil estrecho: el CTA de WhatsApp (Inicio y Contacto), el texto de botón más
-   largo del sitio, cabe en una línea. Los demás botones no cambian. */
-@media (max-width: 374px) {
-  .btn[href*="wa.me"]:not(.btn--small) {
-    padding-inline: 16px;
-    font-size: clamp(0.875rem, 4.4vw, 1rem);
-  }
 }
 
 /* Sobre tinta el botón se invierte para no perderse. */
@@ -468,7 +474,8 @@ p {
   font-weight: 500;
 }
 
-.site-nav a {
+.site-nav a,
+.site-nav summary {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -476,7 +483,8 @@ p {
   text-decoration: none;
 }
 
-.site-nav a::after {
+.site-nav a::after,
+.site-nav summary::after {
   content: "";
   position: absolute;
   left: 0;
@@ -490,12 +498,63 @@ p {
 
 .site-nav a:hover::after,
 .site-nav a:focus-visible::after,
-.site-nav a[aria-current="page"]::after {
+.site-nav a[aria-current="page"]::after,
+.site-nav summary:hover::after,
+.site-nav summary:focus-visible::after,
+.drop:has([aria-current]) > summary::after {
   transform: scaleX(1);
 }
 
-.site-nav a:active {
+.site-nav a:active,
+.site-nav summary:active {
   transform: translateY(1px);
+}
+
+/* Desplegable de Soluciones: un <details>, así que abre y cierra también sin JS. */
+.drop {
+  position: relative;
+}
+
+.drop summary {
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.drop summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Punta de flecha */
+.drop summary::before {
+  content: "";
+  order: 1;
+  width: 0.45em;
+  height: 0.45em;
+  margin-top: -0.2em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.drop[open] summary::before {
+  margin-top: 0.2em;
+  transform: rotate(225deg);
+}
+
+.drop__panel {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: -20px;
+  display: grid;
+  justify-items: start;
+  width: max-content;
+  padding: 10px 20px;
+  border: 1px solid var(--linea);
+  border-radius: var(--r-s);
+  background: var(--lino);
+  box-shadow: var(--shadow);
 }
 
 .menu-toggle {
@@ -603,24 +662,52 @@ p {
     font-family: var(--font-display);
     font-size: 1.75rem;
     letter-spacing: -0.01em;
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
     visibility: hidden;
     clip-path: inset(0 0 100% 0);
   }
 
-  .js .site-nav a {
-    min-height: 60px;
+  .js .site-nav > * {
+    flex-shrink: 0;
     border-bottom: 1px solid var(--linea);
     opacity: 0;
     transform: translateY(14px);
   }
 
-  .js .site-nav a::after {
+  .js .site-nav > a,
+  .js .site-nav summary {
+    min-height: 60px;
+  }
+
+  .js .site-nav a::after,
+  .js .site-nav summary::after {
     display: none;
   }
 
-  .js .site-nav a[aria-current="page"] {
+  .js .site-nav a[aria-current="page"],
+  .js .drop:has([aria-current]) > summary {
     padding-left: 16px;
     box-shadow: inset 2px 0 0 var(--laton);
+  }
+
+  .js .drop summary {
+    display: flex;
+    justify-content: space-between;
+    padding-right: 6px;
+  }
+
+  .js .drop__panel {
+    position: static;
+    width: auto;
+    padding: 0 0 12px 16px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-family: var(--font-text);
+    font-size: 1.125rem;
+    letter-spacing: 0;
   }
 
   .js .menu-open .site-nav {
@@ -628,7 +715,7 @@ p {
     clip-path: inset(0 0 -60px 0);
   }
 
-  .js .menu-open .site-nav a {
+  .js .menu-open .site-nav > * {
     opacity: 1;
     transform: none;
   }
@@ -653,8 +740,9 @@ p {
     order: 0;
     flex-basis: auto;
     flex-wrap: nowrap;
-    gap: 0 clamp(18px, 2.4vw, 32px);
+    gap: 0 clamp(16px, 2.4vw, 32px);
     padding-bottom: 0;
+    white-space: nowrap;
   }
 }
 
@@ -727,18 +815,6 @@ p {
   flex-wrap: wrap;
   gap: 8px 28px;
   max-width: none;
-}
-
-/* Marca de dato que falta. Se quita cuando el dato exista. */
-.pending {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 6px;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
 }
 
 @media (min-width: 900px) {
@@ -937,10 +1013,6 @@ p {
   position: relative;
 }
 
-.step__n {
-  color: var(--laton);
-}
-
 .step p {
   margin-top: 12px;
   color: var(--fg-soft);
@@ -982,7 +1054,7 @@ p {
   transform-origin: left;
 }
 
-.service:hover::before,
+a.service:hover::before,
 .service:focus-visible::before {
   transform: scaleX(1);
 }
@@ -991,7 +1063,7 @@ p {
   outline-offset: -2px;
 }
 
-.service:active .service__name {
+a.service:active .service__name {
   transform: translateX(8px);
 }
 
@@ -999,37 +1071,16 @@ p {
   color: var(--fg-soft);
 }
 
-.service__price {
-  font-weight: 500;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.service__price span {
-  display: block;
-  font-size: var(--fs-small);
-  font-weight: 400;
-  color: var(--fg-soft);
-}
-
 @media (min-width: 900px) {
   .service {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: baseline;
     padding-block: 30px;
   }
 
-  .service__price {
-    text-align: right;
-  }
-
-  .service:hover .service__name,
+  a.service:hover .service__name,
   .service:focus-visible .service__name {
     transform: translateX(14px);
-  }
-
-  .service:hover .service__price,
-  .service:focus-visible .service__price {
-    transform: translateX(-14px);
   }
 }
 
@@ -1074,6 +1125,166 @@ p {
   }
 }
 
+/* 8.8 Lista de qué incluye un servicio o qué problemas resuelve. */
+.incl {
+  display: grid;
+  width: 100%;
+  border-top: 1px solid var(--rule);
+}
+
+.incl li {
+  padding-block: 11px;
+  border-bottom: 1px solid var(--rule);
+  text-wrap: pretty;
+}
+
+/* En columnas la línea va en cada li: una sola arriba quedaría continua y las demás, partidas. */
+@media (min-width: 600px) {
+  .incl--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    border-top: 0;
+  }
+
+  .incl--2 li {
+    padding-block: 16px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 0;
+  }
+}
+
+/* 8.9 Frase grande dentro de una sección. */
+.say {
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  line-height: 1.06;
+  max-width: 17em;
+}
+
+.say + p {
+  margin-top: 28px;
+  font-size: var(--fs-lead);
+}
+
+/* 8.10 Soporte en tierra e incidencias: línea y dos columnas. */
+.ground .rule {
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+/* 8.11 Captura apaisada de 1396 px, que no se pinta más ancha. Por debajo de 1024 px va a 1000 px
+   dentro de su marco. Sin JS o con movimiento reducido se desliza con el dedo o el teclado: empieza
+   por el fin de semana, donde están las limpiezas (direction: rtl), y el borde difuminado avisa de
+   que hay más; el relleno deja ver el lunes entero al llegar al final. Por debajo de 348 px mide
+   algo menos, para que el borde no tape los números del sábado. */
+@property --borde {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 28px;
+}
+
+.pan {
+  container-type: inline-size;
+}
+
+.pan img {
+  max-width: 1396px;
+}
+
+.pan:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--laton);
+}
+
+@media (max-width: 1023px) {
+  .pan {
+    overflow-x: auto;
+    direction: rtl;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--borde, 28px));
+    mask-image: linear-gradient(90deg, transparent, #000 var(--borde, 28px));
+  }
+
+  .pan img {
+    width: calc(28px + min(1000px, (100cqw - 28px) * 3.5));
+    max-width: none;
+    padding-left: 28px;
+    background: #fff;
+  }
+
+  /* El tono hacia el que se difumina el borde. */
+  .browser:has(> .pan) {
+    background: var(--linea-honda);
+  }
+
+  /* Al llegar al extremo izquierdo el difuminado se quita, donde el navegador lo permite. */
+  @supports (animation-timeline: scroll()) {
+    .pan {
+      animation: borde linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  @keyframes borde {
+    90% {
+      --borde: 28px;
+    }
+
+    to {
+      --borde: 0px;
+    }
+  }
+}
+
+/* Con JS y movimiento, el calendario se recorre de lunes a domingo con el scroll de la página. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .js .pan {
+    --t: clamp(0, calc((var(--q, 0) - 0.32) * 3.8), 1);
+    overflow: hidden;
+    direction: ltr;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .js .pan img {
+    width: 1000px;
+    padding-left: 0;
+    transform: translateX(calc(var(--t) * (100cqw - 100%)));
+  }
+}
+
+/* Ventana baja (móvil tumbado): el recorrido cabe en el tramo en que el calendario se ve entero. */
+@media (max-width: 1023px) and (max-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .js .pan {
+    --t: clamp(0, calc((var(--q, 0) - 0.415) * 6), 1);
+  }
+}
+
+/* 8.12 Cabecera de las páginas interiores. */
+.page-hero {
+  padding-block: clamp(20px, 4.5vw, 64px) var(--hero-pb);
+}
+
+.page-title {
+  font-size: var(--fs-hero);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.page-title .line {
+  display: block;
+}
+
+/* 8.13 Cierre: titular, texto y botones. */
+.contact .lead {
+  margin-top: 24px;
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 36px;
+  margin-top: 36px;
+}
+
 /* 9. Inicio ----------------------------------------------------------------- */
 
 /* 9.1 Hero: titular, texto con CTA y la captura real en capas.
@@ -1110,6 +1321,13 @@ p {
   gap: 28px;
 }
 
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+
 .hero__stage {
   position: relative;
   isolation: isolate;
@@ -1136,11 +1354,11 @@ p {
   width: 29%;
 }
 
+/* El pie va al lado del móvil, que baja con el parallax, y nunca debajo. */
 .hero__stage figcaption {
-  padding-block: 14px clamp(36px, 6vw, 72px);
-  max-width: 34em;
+  max-width: min(34em, 62%);
+  padding-bottom: clamp(36px, 6vw, 72px);
   color: var(--lino-suave);
-  font-size: var(--fs-small);
 }
 
 @media (min-width: 768px) {
@@ -1160,8 +1378,9 @@ p {
     white-space: nowrap;
   }
 
+  /* 340px: el texto de la izquierda, en su ancho más estrecho, no llega a la franja. */
   .hero__stage::before {
-    top: 62%;
+    top: max(62%, 340px);
   }
 
   .hero__layers {
@@ -1174,55 +1393,299 @@ p {
     left: -9%;
     width: 23%;
   }
+
+  .hero__stage figcaption {
+    max-width: none;
+    padding-left: calc(14% + 16px);
+  }
 }
 
-/* 9.2 "Hostiq no es una gestora": continúa la franja tinta del hero. */
-.not-agency {
-  padding-top: clamp(24px, 4vw, 56px);
+/* 9.2 Los tres pilares. El titular continúa la franja tinta del hero; cada bloque tiene su
+   superficie y su composición: captura a un lado, calendario a todo el ancho y foto a sangre. */
+.pillars__head {
+  padding-block: clamp(24px, 4vw, 56px) clamp(64px, 9vw, 128px);
 }
 
+.pillars__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+  margin-top: clamp(16px, 2.5vw, 32px);
+}
+
+/* Al llegar desde los enlaces, el bloque empieza en el borde de la ventana o, si la cabecera
+   se queda fija, justo debajo de ella (compacta mide el 82 %). Descuenta el scroll-padding. */
+.pillar {
+  scroll-margin-top: calc(-1 * var(--header-h) - 16px);
+}
+
+@media (min-width: 880px) {
+  .js .pillar {
+    scroll-margin-top: calc(-0.18 * var(--header-h) - 16px);
+  }
+}
+
+.pillar .wrap {
+  display: grid;
+  gap: clamp(36px, 5vw, 64px);
+}
+
+.pillar__name {
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+}
+
+.pillar__say {
+  margin-top: 20px;
+}
+
+.pillar__text > .lead {
+  margin-top: 12px;
+}
+
+.pillar .incl {
+  font-weight: 500;
+}
+
+.pillar__text > .incl {
+  margin-top: 28px;
+}
+
+.pillar .incl + .link {
+  margin-top: 12px;
+  justify-self: start;
+}
+
+.pillar--wide .incl + .link {
+  margin-top: -24px;
+}
+
+.pillar--over {
+  --gap: clamp(40px, 6vw, 96px);
+  overflow-x: clip;
+  padding-bottom: var(--space-section);
+}
+
+.pillar--over figure {
+  position: relative;
+}
+
+.pillar--over figcaption {
+  padding-inline: var(--gutter);
+}
+
+.pillar--over img {
+  width: 100%;
+  height: clamp(260px, 50vw, 760px);
+  object-fit: cover;
+}
+
+.pillar--over .pillar__text {
+  position: relative;
+  padding-top: clamp(36px, 4vw, 56px);
+  background: var(--bg);
+}
+
+@media (min-width: 900px) {
+  .pillar--split .wrap {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+
+  .pillar--split .pillar__media {
+    order: -1;
+  }
+
+  .pillar--wide .pillar__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(40px, 6vw, 96px);
+    align-items: end;
+  }
+
+  .pillar--wide .pillar__name {
+    grid-row: 1 / 3;
+  }
+
+  .pillar--wide .pillar__say {
+    margin-top: 0;
+  }
+
+  .pillar--wide .incl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 32px;
+    border-top: 0;
+  }
+
+  .pillar--wide .incl li {
+    padding-block: 16px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 0;
+  }
+
+  /* La superficie muerde la foto por abajo a la izquierda, hasta el borde de la ventana.
+     El pie de foto cae sobre la columna derecha. */
+  .pillar--over .wrap {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+
+  .pillar--over figcaption {
+    position: absolute;
+    top: 100%;
+    right: max(var(--gutter), (100% - 1344px) / 2);
+    width: calc((min(100% - 2 * var(--gutter), 1344px) - var(--gap)) * 5 / 12);
+    max-width: none;
+    padding: 0;
+  }
+
+  .pillar--over .pillar__text {
+    margin-top: clamp(-200px, -13vw, -120px);
+    padding-right: clamp(32px, 4vw, 56px);
+  }
+
+  .pillar--over .pillar__text::before {
+    content: "";
+    position: absolute;
+    inset: 0 100% 0 -100vw;
+    background: inherit;
+  }
+
+  .pillar--over .pillar__text + div {
+    padding-top: 72px;
+  }
+}
+
+/* 9.3 "Hostiq no es una gestora": barra comparativa y tabla */
 .not-agency .compare {
   margin-top: clamp(48px, 7vw, 104px);
 }
 
-/* 9.3 Cómo funciona */
-.how .btn {
-  margin-top: clamp(40px, 5vw, 64px);
+.versus {
+  width: 100%;
+  margin-top: clamp(56px, 7vw, 104px);
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
 }
 
-@media (min-width: 480px) {
-  .how .btn {
-    margin-left: clamp(44px, 6vw, 72px);
+.versus th,
+.versus td {
+  padding: 16px 12px 16px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--fg-soft);
+  font-weight: 400;
+  vertical-align: baseline;
+}
+
+.versus th:last-child,
+.versus td:last-child {
+  padding-right: 0;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+@media (max-width: 599px) {
+  .versus {
+    font-size: var(--fs-small);
+    line-height: 1.4;
   }
 }
 
-/* 9.4 Servicios */
-.services-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 32px;
-  margin-bottom: clamp(32px, 5vw, 64px);
+@media (min-width: 900px) {
+  .versus th,
+  .versus td {
+    padding-block: 22px;
+    font-size: var(--fs-lead);
+  }
 }
 
-/* 9.5 Soporte en tierra */
-.ground .rule {
-  margin-bottom: clamp(32px, 5vw, 64px);
+/* 9.4 "¿Es Hostiq para ti?": cuatro perfiles sin caja ni línea. Con sitio van en zigzag: la
+   segunda columna baja lo mismo que separa un perfil del siguiente. */
+.profiles {
+  --step: clamp(56px, 9vw, 136px);
+  display: grid;
+  gap: var(--step) clamp(40px, 6vw, 96px);
+  margin-top: clamp(48px, 7vw, 104px);
 }
 
-.ground__say {
-  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
-  line-height: 1.06;
-  max-width: 17em;
+.profiles p {
+  margin-top: 20px;
 }
 
-.ground__say + p {
-  margin-top: 28px;
+.profiles .link {
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .profiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .profiles li:nth-child(even) {
+    margin-top: var(--step);
+  }
+}
+
+/* 9.5 Cleaner Manager como producto. Sus ocho funciones cierran el bloque a todo el ancho. */
+.product__text {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+.product__media {
+  width: min(100%, 600px);
+}
+
+.product .incl {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1200px) {
+  .product .incl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .product {
+    align-items: center;
+  }
+
+  .product__media {
+    justify-self: end;
+  }
+}
+
+/* 9.6 Servicios, agrupados por pilar */
+.services-group {
+  display: grid;
+  gap: 16px 32px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.services-group > h3 {
+  font-family: var(--font-text);
   font-size: var(--fs-lead);
+  font-weight: 500;
 }
 
-/* 9.6 Caso Hosted by Angel: las fotos pisan el bloque salvia de arriba. */
+@media (min-width: 900px) {
+  .services-group {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .services-group > h3 {
+    padding-top: 34px;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* 9.7 Caso Hosted by Angel: las fotos pisan el bloque de arriba. */
 .case {
   position: relative;
   z-index: 1;
@@ -1257,8 +1720,6 @@ p {
   left: 0;
   bottom: 0;
   max-width: 48%;
-  font-size: var(--fs-small);
-  color: var(--fg-soft);
 }
 
 .case .stats {
@@ -1294,28 +1755,31 @@ p {
   }
 }
 
-/* 9.7 Contacto */
-.contact__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 36px;
-  margin-top: 36px;
+/* 9.8 Dónde trabajamos */
+.where__ways {
+  display: grid;
+  gap: 48px clamp(32px, 5vw, 72px);
 }
 
-.contact .lead {
-  margin-top: 24px;
+.where__ways .incl {
+  margin-top: 20px;
 }
 
-.contact__phone {
-  margin-top: 16px;
+.where__ways p {
+  margin-top: 28px;
 }
 
-.contact__phone a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  text-decoration: none;
+/* En persona es el bloque más alto: ocupa la segunda columna entera y los otros dos, la primera. */
+@media (min-width: 600px) {
+  .where__ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+  }
+
+  .where__persona {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
 }
 
 /* 10. Movimiento ------------------------------------------------------------- */
@@ -1338,20 +1802,21 @@ p {
   .link,
   .brand,
   .menu-toggle,
-  .site-nav a {
+  .site-nav a,
+  .site-nav summary {
     transition: transform 0.2s var(--ease);
   }
 
   .btn::before,
   .link::after,
   .site-nav a::after,
+  .site-nav summary::after,
   .site-footer nav a::after,
   .service::before {
     transition: transform 0.45s var(--ease-out);
   }
 
-  .service__name,
-  .service__price {
+  .service__name {
     transition: transform 0.45s var(--ease-out);
   }
 
@@ -1378,11 +1843,11 @@ p {
       transition-delay: 0s;
     }
 
-    .js .site-nav a {
+    .js .site-nav > * {
       transition: opacity 0.3s linear, transform 0.5s var(--ease-out);
     }
 
-    .js .menu-open .site-nav a {
+    .js .menu-open .site-nav > * {
       transition-delay: calc(80ms + var(--i, 0) * 45ms);
     }
   }

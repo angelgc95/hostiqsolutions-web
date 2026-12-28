@@ -18,7 +18,7 @@
           <p class="h3 num">{{t:caso-real.hero.cifras}}</p>
           <p class="lead">{{t:caso-real.hero.texto}}</p>
           <p class="soft">{{t:caso-real.hero.nota}}</p>
-          <a class="btn" href="{{url:contacto}}">{{t:comun.cta.corto}}</a>
+          <a class="btn" href="{{cta}}">{{t:comun.cta.solucion}}</a>
         </div>
         <figure class="cr-hero__media" data-scroll>
           <div class="photo" data-reveal><img src="{{root}}img/IMG_0034.jpg" width="1600" height="1066" fetchpriority="high" alt="{{t:caso-real.hero.foto.alt}}"></div>
@@ -70,16 +70,16 @@
 
         <li class="step cr-step" data-scroll>
           <span class="step__dot" aria-hidden="true"></span>
-          <div class="cr-step__when num"><span>{{t:caso-real.assessment.cuando}}</span> <b>2025</b></div>
+          <div class="cr-step__when num"><span>{{t:caso-real.analisis.cuando}}</span> <b>2025</b></div>
           <div class="cr-step__body">
-            <h3 class="h3">{{t:caso-real.assessment.titulo}}</h3>
+            <h3 class="h3">{{t:caso-real.analisis.titulo}}</h3>
             <dl class="cr-figs">
               <div class="stat" data-reveal>
                 <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="57.5">{{t:comun.cifra.ocupacion}}</span>{{t:comun.porcentaje}}</dt>
-                <dd>{{t:caso-real.assessment.ocupacion}}</dd>
+                <dd>{{t:caso-real.analisis.ocupacion}}</dd>
               </div>
             </dl>
-            <p>{{t:caso-real.assessment.texto}}</p>
+            <p>{{t:caso-real.analisis.texto}}</p>
           </div>
         </li>
 
@@ -137,7 +137,7 @@
             <p>{{t:caso-real.cm.texto}}</p>
             <dl class="cr-figs cr-figs--pairs">
               <div class="stat stat--wide" data-reveal>
-                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="159">159</span></dt>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="158">158</span></dt>
                 <dd>{{t:caso-real.cm.limpiezas}}</dd>
               </div>
               <div class="stat" data-reveal>
@@ -157,7 +157,7 @@
                 <dd>{{t:caso-real.cm.minutos}}</dd>
               </div>
             </dl>
-            <a class="link" href="{{url:cleaner-manager}}">{{t:comun.enlace.cleaner_manager}}</a>
+            <a class="link" href="{{url:cleaner-manager}}">{{t:comun.enlace.ver}} {{t:comun.menu.cleaner_manager}}</a>
           </div>
         </li>
 
@@ -225,15 +225,7 @@
     </div>
   </section>
 
-  <section class="contact section surface surface--tinta">
-    <div class="wrap">
-      <h2 class="display xl reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:comun.hablanos.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:comun.hablanos.2}}</span></span></h2>
-      <p class="lead soft">{{t:caso-real.cierre.texto}}</p>
-      <div class="contact__actions">
-        <a class="btn" href="{{url:contacto}}">{{t:comun.cta.assessment}}</a>
-      </div>
-    </div>
-  </section>
+  {{> cierre}}
 
 </main>
 
