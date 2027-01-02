@@ -4,13 +4,20 @@
   <div class="site-header__bar wrap">
     <a class="brand" href="{{url:index}}" aria-label="{{t:comun.marca.aria}}">hostiq</a>
     <nav class="site-nav" id="menu" aria-label="{{t:comun.menu.aria}}">
-      <a href="{{url:assessment}}"{{current:assessment}} style="--i:0">{{t:comun.menu.assessment}}</a>
+      <details class="drop" data-drop style="--i:0">
+        <summary>{{t:comun.menu.soluciones}}</summary>
+        <div class="drop__panel">
+          <a href="{{url:rentabilidad}}"{{current:rentabilidad}}>{{t:comun.pilar.rentabilidad}}</a>
+          <a href="{{url:autonomia}}"{{current:autonomia}}>{{t:comun.pilar.autonomia}}</a>
+          <a href="{{url:propiedad}}"{{current:propiedad}}>{{t:comun.pilar.propiedad}}</a>
+        </div>
+      </details>
       <a href="{{url:servicios}}"{{current:servicios}} style="--i:1">{{t:comun.menu.servicios}}</a>
       <a href="{{url:cleaner-manager}}"{{current:cleaner-manager}} style="--i:2">{{t:comun.menu.cleaner_manager}}</a>
       <a href="{{url:caso-real}}"{{current:caso-real}} style="--i:3">{{t:comun.menu.caso_real}}</a>
       <a href="{{url:contacto}}"{{current:contacto}} style="--i:4">{{t:comun.menu.contacto}}</a>{{langs}}
     </nav>
-    <a class="btn btn--small" href="{{cta}}">{{t:comun.cta.corto}}</a>
+    <a class="btn btn--small" href="{{cta}}">{{t:comun.cta.solucion}}</a>
     <button class="menu-toggle" type="button" data-menu-toggle aria-controls="menu" aria-expanded="false" aria-label="{{t:comun.menu.abrir}}" data-open="{{t:comun.menu.abrir}}" data-close="{{t:comun.menu.cerrar}}"><span></span><span></span></button>
   </div>
 </header>

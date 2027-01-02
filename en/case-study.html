@@ -30,13 +30,20 @@
   <div class="site-header__bar wrap">
     <a class="brand" href="index.html" aria-label="Hostiq Solutions, home">hostiq</a>
     <nav class="site-nav" id="menu" aria-label="Main">
-      <a href="assessment.html" style="--i:0">Assessment</a>
+      <details class="drop" data-drop style="--i:0">
+        <summary>Solutions</summary>
+        <div class="drop__panel">
+          <a href="profitability.html">Profitability</a>
+          <a href="autonomy.html">Operational Autonomy</a>
+          <a href="property.html">Property Optimisation</a>
+        </div>
+      </details>
       <a href="services.html" style="--i:1">Services</a>
-      <a href="cleaner-manager.html" style="--i:2">Cleaner Manager</a>
+      <a href="cleaner-manager.html" style="--i:2">Cactus</a>
       <a href="case-study.html" aria-current="page" style="--i:3">Case study</a>
       <a href="contact.html" style="--i:4">Contact</a> <a href="../caso-real.html" lang="es" hreflang="es">Español</a>
     </nav>
-    <a class="btn btn--small" href="contact.html">Book your Assessment</a>
+    <a class="btn btn--small" href="recommender.html">Find my solution</a>
     <button class="menu-toggle" type="button" data-menu-toggle aria-controls="menu" aria-expanded="false" aria-label="Open menu" data-open="Open menu" data-close="Close menu"><span></span><span></span></button>
   </div>
 </header>
@@ -53,7 +60,7 @@
           <p class="h3 num">758&nbsp;bookings, 514&nbsp;reviews, 4.52&nbsp;average.</p>
           <p class="lead">Our first client and reference case: two private rooms in Dublin, from June 2022 to September 2026.</p>
           <p class="soft">The host was Angel, founder of Hostiq Solutions. The operation ended on 1 October 2026.</p>
-          <a class="btn" href="contact.html">Book your Assessment</a>
+          <a class="btn" href="recommender.html">Find my solution</a>
         </div>
         <figure class="cr-hero__media" data-scroll>
           <div class="photo" data-reveal><img src="../img/IMG_0034.jpg" width="1600" height="1066" fetchpriority="high" alt="Room 2 at Hosted by Angel in Dublin: made bed with cushions, two wall lamps switched on, a picture and a standing mirror"></div>
@@ -67,7 +74,7 @@
     <div class="wrap">
       <div class="cr-time__head">
         <h2 class="display xl">What was done and what was measured</h2>
-        <p class="lead soft">The figures come from the official Airbnb export of 11 September 2026 and the Cleaner Manager data copy of 11 December 2026.</p>
+        <p class="lead soft">The figures come from the official Airbnb export of 11 September 2026 and the operational data backup of 11 December 2026.</p>
       </div>
 
       <ol class="steps cr-steps">
@@ -107,11 +114,11 @@
           <span class="step__dot" aria-hidden="true"></span>
           <div class="cr-step__when num"><span>August</span> <b>2025</b></div>
           <div class="cr-step__body">
-            <h3 class="h3">Assessment and pricing test</h3>
+            <h3 class="h3">Initial analysis and pricing test</h3>
             <dl class="cr-figs">
               <div class="stat" data-reveal>
                 <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="57.5">57.5</span>%</dt>
-                <dd>occupancy over the last 365 days, according to the Assessment: 13.7 points lower than the year before.</dd>
+                <dd>occupancy over the last 365 days, according to the Assessment, the analysis we started with: 13.7 points lower than the year before.</dd>
               </div>
             </dl>
             <p>A 14-day pricing test was run that same month.</p>
@@ -166,22 +173,22 @@
 
         <li class="step cr-step" data-scroll>
           <span class="step__dot" aria-hidden="true"></span>
-          <div class="cr-step__when num"><span>From March</span> <b>2026</b></div>
+          <div class="cr-step__when num"><span>March to October</span> <b>2026</b></div>
           <div class="cr-step__body">
-            <h3 class="h3">Cleaner Manager</h3>
-            <p>From 18 March 2026.</p>
+            <h3 class="h3">Cleanings</h3>
+            <p>From March to October 2026.</p>
             <dl class="cr-figs cr-figs--pairs">
               <div class="stat stat--wide" data-reveal>
-                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="159">159</span></dt>
-                <dd>cleans created from the Airbnb calendar and assigned automatically.</dd>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="158">158</span></dt>
+                <dd>cleans created from the Airbnb calendar.</dd>
               </div>
               <div class="stat" data-reveal>
                 <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="2">2</span></dt>
                 <dd>cleaners</dd>
               </div>
               <div class="stat" data-reveal>
-                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="104">104</span></dt>
-                <dd>checklists</dd>
+                <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="102">102</span></dt>
+                <dd>completed checklists</dd>
               </div>
               <div class="stat" data-reveal>
                 <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="1530">1,530</span></dt>
@@ -192,7 +199,7 @@
                 <dd>minutes, median</dd>
               </div>
             </dl>
-            <a class="link" href="cleaner-manager.html">See Cleaner Manager</a>
+            <a class="link" href="cleaner-manager.html">See Cactus</a>
           </div>
         </li>
 
@@ -262,10 +269,10 @@
 
   <section class="contact section surface surface--tinta">
     <div class="wrap">
-      <h2 class="display xl reveal-lines" data-reveal><span class="mask" style="--i:0"><span>Tell us about</span></span> <span class="mask" style="--i:1"><span>your property.</span></span></h2>
-      <p class="lead soft">We visit your property and you come away with a list of changes in priority order. Assessment +&nbsp;Operations optimization: €500 +&nbsp;VAT (€605 in&nbsp;total).</p>
+      <h2 class="display xl reveal-lines" data-reveal><span class="mask" style="--i:0"><span>Where should</span></span> <span class="mask" style="--i:1"><span>you start?</span></span></h2>
+      <p class="lead soft">Tell us about your case in three questions and we will tell you where to start.</p>
       <div class="contact__actions">
-        <a class="btn" href="contact.html">Book your Assessment, €500 +&nbsp;VAT</a>
+        <a class="btn" href="recommender.html">Find my solution</a>
       </div>
     </div>
   </section>
@@ -278,9 +285,11 @@
       <a class="brand" href="index.html" aria-label="Hostiq Solutions, home">hostiq</a>
       <nav aria-label="Footer">
         <a href="index.html">Home</a>
-        <a href="assessment.html">Assessment</a>
+        <a href="profitability.html">Profitability</a>
+        <a href="autonomy.html">Operational Autonomy</a>
+        <a href="property.html">Property Optimisation</a>
         <a href="services.html">Services</a>
-        <a href="cleaner-manager.html">Cleaner Manager</a>
+        <a href="cleaner-manager.html">Cactus</a>
         <a href="case-study.html" aria-current="page">Case study</a>
         <a href="contact.html">Contact</a> <a href="../caso-real.html" lang="es" hreflang="es">Español</a>
       </nav>

@@ -2,21 +2,6 @@
    Momento propio: el índice se queda fijo y una marca latón se desliza
    hasta el servicio que estás leyendo (js/servicios.js). */
 
-/* Cabecera de página (mismo patrón en assessment.css y contacto.css) */
-.page-hero {
-  padding-block: clamp(20px, 4.5vw, 64px) var(--hero-pb);
-}
-
-.page-title {
-  font-size: var(--fs-hero);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-}
-
-.page-title .line {
-  display: block;
-}
-
 .s-hero__lead {
   margin-top: var(--hero-gap);
   max-width: 34em;
@@ -112,6 +97,22 @@
   }
 }
 
+/* Cada grupo: lo que quiere el dueño y el pilar que lo resuelve */
+.s-group {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding-bottom: clamp(32px, 4vw, 56px);
+}
+
+.s-item + .s-group {
+  margin-top: clamp(24px, 4vw, 56px);
+}
+
+.s-group .h2 {
+  max-width: 11em;
+}
+
 /* Cada servicio */
 .s-item {
   position: relative;
@@ -127,40 +128,9 @@
   inset: 0 0 auto;
 }
 
-.s-item__head {
-  display: grid;
-  gap: 12px 32px;
-}
-
 .s-item__name {
-  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  font-size: var(--fs-h3);
   line-height: 1.02;
-}
-
-.s-price {
-  font-size: var(--fs-lead);
-  font-weight: 500;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.s-price span {
-  display: block;
-  font-size: var(--fs-small);
-  font-weight: 400;
-  color: var(--fg-soft);
-}
-
-@media (min-width: 720px) {
-  /* El nombre nunca cede por debajo de su línea más larga: si no caben los dos,
-     es la nota del precio la que salta de línea. */
-  .s-item__head {
-    grid-template-columns: minmax(min-content, 1fr) auto;
-    align-items: baseline;
-  }
-
-  .s-price {
-    text-align: right;
-  }
 }
 
 .s-item__body {
@@ -174,26 +144,19 @@
   color: var(--fg-soft);
 }
 
-.incl {
-  display: grid;
-  width: 100%;
-  border-top: 1px solid var(--rule);
+/* Dónde se hace cada servicio y, una vez para todos, las zonas */
+.s-item__body > .s-where,
+.s-zonas {
+  color: var(--fg);
+  font-weight: 500;
 }
 
-.incl li {
-  padding-block: 11px;
-  border-bottom: 1px solid var(--rule);
+.s-zonas {
+  padding-bottom: clamp(32px, 4vw, 56px);
 }
 
 .incl:not(.incl--2) {
   max-width: 38em;
-}
-
-@media (min-width: 560px) {
-  .incl--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 32px;
-  }
 }
 
 .s-figure {
@@ -205,57 +168,14 @@
   aspect-ratio: 3 / 2;
 }
 
-.s-figure figcaption {
-  margin-top: 14px;
-  color: var(--fg-soft);
-  font-size: var(--fs-small);
-}
-
 .s-item__body > .s-say {
   max-width: 19em;
   color: var(--fg);
-  font-size: var(--fs-h3);
-  line-height: 1.12;
 }
 
-/* Condiciones */
-.s-terms li {
-  position: relative;
-  padding-block: clamp(22px, 3vw, 32px);
-}
-
-.s-terms .rule {
-  position: absolute;
-  inset: 0 0 auto;
-}
-
-.s-terms .h3 {
-  max-width: 20em;
-}
-
-/* Soporte en tierra */
-.s-ground .rule {
-  margin-bottom: clamp(32px, 5vw, 64px);
-}
-
-.s-ground__say {
-  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
-  line-height: 1.06;
-  max-width: 17em;
-}
-
-.s-ground__say + p {
-  margin-top: 28px;
-  font-size: var(--fs-lead);
-}
-
-/* Cierre */
-.s-cta .lead {
-  margin-top: 24px;
-}
-
-.s-cta .btn {
-  margin-top: 36px;
+/* Cómo se cobra, en una frase */
+.s-cost {
+  max-width: 16em;
 }
 
 @media (prefers-reduced-motion: no-preference) {

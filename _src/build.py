@@ -13,8 +13,10 @@
 #   {{t:clave}}      texto del idioma; {{t:.clave}} lo busca en el grupo de la página actual
 #   {{url:id}}       enlace a una página, en el idioma actual
 #   {{current:id}}   aria-current="page" si id es la página actual
-#   {{root}} {{lang}} {{canonical}} {{hreflang}} {{langs}} {{whatsapp}} {{cta}} {{> parcial}}
-import html, json, re, sys
+#   {{whatsapp}}     enlace a WhatsApp con el mensaje genérico; {{whatsapp:id}}, con el de esa página
+#   {{cta}}          enlace al recomendador; dentro de su página, a su ancla
+#   {{root}} {{lang}} {{canonical}} {{hreflang}} {{langs}} {{> parcial}}
+import html, json, posixpath, re, sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -23,8 +25,11 @@ OUT = SRC.parent
 SITE = 'https://hostiqsolutions.com/'
 DEFAULT = 'es'
 WHATSAPP = 'https://wa.me/34602643035?text='
-PAGES = ['index', 'assessment', 'servicios', 'cleaner-manager', 'caso-real', 'contacto', 'aviso-legal', 'privacidad']
-OLD = {'services': 'servicios', 'optimisation': 'servicios', 'about': 'caso-real', 'contact': 'contacto'}
+PAGES = ['index', 'rentabilidad', 'autonomia', 'propiedad', 'servicios', 'cleaner-manager', 'caso-real', 'recomendador',
+         'contacto', 'aviso-legal', 'privacidad']
+# Direcciones antiguas: a qué página llevan y en qué idioma.
+OLD = {'services.html': ('en', 'servicios'), 'optimisation.html': ('en', 'servicios'), 'about.html': ('en', 'caso-real'),
+       'contact.html': ('en', 'contacto'), 'assessment.html': ('es', 'recomendador'), 'en/assessment.html': ('en', 'recomendador')}
 NOTE = '<!-- Generado por _src/build.py. No editar aquí: los cambios van en _src. -->\n'
 REDIRECT = NOTE + '''<!doctype html>
 <html lang="{lang}">
@@ -77,11 +82,9 @@ def alternates(page):
 
 def render(lang, page):
     t, root = T[lang], '' if lang == DEFAULT else '../'
-    whatsapp = WHATSAPP + quote(t['comun.whatsapp.mensaje'], safe='')
     simple = {
-        'lang': lang, 'root': root, 'canonical': absurl(lang, page), 'whatsapp': whatsapp,
-        # En Contacto el botón de la cabecera abre WhatsApp; en el resto lleva a Contacto.
-        'cta': whatsapp if page == 'contacto' else t['_meta.slugs.contacto'] + '.html',
+        'lang': lang, 'root': root, 'canonical': absurl(lang, page),
+        'cta': '#recomendador' if page == 'recomendador' else t['_meta.slugs.recomendador'] + '.html',
         'hreflang': '\n'.join(f'<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in alternates(page)),
         'langs': ''.join(f' <a href="{root}{path(l, page)}" lang="{l}" hreflang="{l}">{esc(T[l]["_meta.nombre"])}</a>'
                          for l in T if l != lang),
@@ -96,6 +99,8 @@ def render(lang, page):
                 return t[f'_meta.slugs.{arg}'] + '.html'
             if kind == 'current':
                 return ' aria-current="page"' if arg == page else ''
+            if kind == 'whatsapp':
+                return WHATSAPP + quote(t[(arg or 'comun') + '.whatsapp.mensaje'], safe='')
             return simple[m[1]]
         except KeyError:
             sys.exit(f'{page}.html ({lang}): marcador o clave desconocidos: {m[0]}')
@@ -109,9 +114,17 @@ def render(lang, page):
 
 
 out = {path(lang, page): render(lang, page) for lang in T for page in PAGES}
-to = 'en' if 'en' in T else DEFAULT
-for old, page in OLD.items():
-    out[old + '.html'] = REDIRECT.format(lang=to, rel=path(to, page), abs=absurl(to, page))
+for old, (lang, page) in OLD.items():
+    rel = posixpath.relpath(path(lang, page), posixpath.dirname(old) or '.')
+    out[old] = REDIRECT.format(lang=lang, rel=rel, abs=absurl(lang, page))
+# Preserve shared presentation URLs without maintaining a second site.
+for page in ('index.html', 'assessment.html', 'caso-real.html', 'cleaner-manager.html', 'contacto.html',
+             'aviso-legal.html', 'privacidad.html', 'servicios.html', 'about.html', 'contact.html',
+             'optimisation.html', 'services.html', 'en/index.html', 'en/assessment.html', 'en/case-study.html',
+             'en/cleaner-manager.html', 'en/contact.html', 'en/legal-notice.html', 'en/privacy.html', 'en/services.html'):
+    assert page in out
+    url = SITE + re.sub(r'index\.html$', '', page)
+    out['showcase/' + page] = REDIRECT.format(lang='en' if page.startswith('en/') else 'es', rel=url, abs=url)
 out['sitemap.xml'] = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
@@ -124,6 +137,6 @@ changed = [p for p, text in out.items() if not (OUT / p).is_file() or (OUT / p).
 if '--check' in sys.argv:
     sys.exit('La salida difiere de lo generado: ' + ', '.join(changed) if changed else 0)
 for p in changed:
-    (OUT / p).parent.mkdir(exist_ok=True)
+    (OUT / p).parent.mkdir(parents=True, exist_ok=True)
     (OUT / p).write_text(out[p], 'utf-8')
 print(f'{len(out)} ficheros generados, {len(changed)} escritos')

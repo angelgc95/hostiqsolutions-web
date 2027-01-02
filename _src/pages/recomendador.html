@@ -1,0 +1,20 @@
+{{> head}}
+<link rel="stylesheet" href="{{root}}css/recomendador.css">
+<script src="{{root}}js/recomendador.js"></script>
+</head>
+<body>
+
+{{> cabecera}}
+
+<main id="contenido">
+
+  <section class="page-hero surface surface--tinta" id="recomendador">
+    <div class="wrap">
+      <h1 class="display page-title reveal-lines" data-reveal><span class="mask" style="--i:0"><span>{{t:recomendador.titulo.1}}</span></span> <span class="mask" style="--i:1"><span>{{t:recomendador.titulo.2}}</span></span></h1>
+      {{> recomendador}}
+    </div>
+  </section>
+
+</main>
+
+{{> pie}}

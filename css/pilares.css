@@ -1,0 +1,115 @@
+/* Rentabilidad, Autonomía Operativa y Optimización de la Propiedad. Se carga después de
+   site.css y solo usa sus tokens. Las tres páginas comparten estructura: frase, imagen real,
+   problemas con su servicio, prueba, los otros dos pilares y cierre. */
+
+/* Cabecera: la imagen cierra el bloque y la superficie siguiente sube por detrás. */
+.p-hero {
+  overflow-x: clip;
+  padding-bottom: 0;
+}
+
+.p-hero__body {
+  display: grid;
+  gap: 24px;
+  margin-top: var(--hero-gap);
+}
+
+.p-hero__name {
+  color: var(--salvia);
+}
+
+.p-media {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(40px, 6vw, 88px);
+}
+
+.p-media::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 50% -100vw 0;
+  background: var(--lino-hondo);
+}
+
+.p-media--web {
+  max-width: 1120px;
+  margin-left: auto;
+}
+
+.p-media--photo .photo {
+  aspect-ratio: 3 / 2;
+}
+
+/* Problemas con su servicio, y los otros dos pilares */
+.p-list {
+  margin-top: clamp(32px, 5vw, 64px);
+}
+
+.service__with {
+  font-weight: 500;
+}
+
+/* El enlace de cada fila se ve sin pasar el ratón: el servicio o, si no lo nombra, el título. */
+.service__with,
+a.service:not(:has(.service__with)) .service__name {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.p-more {
+  margin-top: 32px;
+}
+
+.p-list + .link {
+  margin-top: 16px;
+}
+
+/* Prueba */
+.p-proof__text {
+  display: grid;
+  gap: 16px;
+}
+
+/* "60 de 60" cabe en su columna. Sobre salvia el latón no se ve: la línea va en lino tenue. */
+.stats {
+  --fs-stat: clamp(3.25rem, 7.4vw, 6.75rem);
+}
+
+.surface--salvia .rule--laton {
+  background: var(--rule);
+}
+
+.split + .stats {
+  margin-top: clamp(48px, 7vw, 96px);
+}
+
+.stats + .link {
+  margin-top: 8px;
+}
+
+@media (min-width: 900px) {
+  .p-hero__body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 6vw, 96px);
+  }
+
+  .p-media--photo .photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Las cifras empiezan en la misma columna que el texto de arriba. */
+  .split + .stats .stat {
+    column-gap: clamp(40px, 6vw, 96px);
+  }
+
+  .service:has(.service__with) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+  }
+
+  .service__with {
+    text-align: right;
+  }
+}

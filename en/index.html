@@ -4,80 +4,479 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hostiq Solutions | Just getting there</title>
-<meta name="description" content="We’re preparing the new Hostiq Solutions website.">
+<title>Hostiq Solutions: turn your holiday rental into a business</title>
+<meta name="description" content="Improve your income, automate your operations and look after your holiday rental without giving up control of your business. No percentage of your bookings.">
 <link rel="canonical" href="https://hostiqsolutions.com/en/">
 <link rel="alternate" hreflang="es" href="https://hostiqsolutions.com/">
 <link rel="alternate" hreflang="en" href="https://hostiqsolutions.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://hostiqsolutions.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hostiq Solutions | Just getting there">
-<meta property="og:description" content="We’re preparing the new Hostiq Solutions website.">
+<meta property="og:title" content="Hostiq Solutions: turn your holiday rental into a business">
+<meta property="og:description" content="Improve your income, automate your operations and look after your holiday rental without giving up control of your business. No percentage of your bookings.">
 <meta property="og:url" content="https://hostiqsolutions.com/en/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://hostiqsolutions.com/img/room-2.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B1F1C'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' font-weight='700' fill='white' text-anchor='middle'%3Eh%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../css/site.css">
 <script src="../js/site.js"></script>
-<style>
-  .holding {
-    min-height: 100svh;
-    display: grid;
-    grid-template-rows: auto 1fr;
-    padding: clamp(24px, 5vw, 64px);
-    background: var(--lino);
-  }
-
-  .holding__brand {
-    color: var(--tinta);
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 3vw, 1.75rem);
-    font-weight: 600;
-    letter-spacing: -.04em;
-  }
-
-  .holding__main {
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: clamp(14px, 3vh, 30px);
-    padding-block: 16px 40px;
-    text-align: center;
-  }
-
-  .holding__picture {
-    display: block;
-    width: min(100%, 29rem, 56vh);
-    overflow: hidden;
-    border-radius: 24px;
-  }
-
-  .holding__picture img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .holding__title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.375rem, 7vw, 5.5rem);
-    font-weight: 600;
-    letter-spacing: -.04em;
-    word-spacing: .06em;
-    line-height: 1;
-    text-wrap: balance;
-  }
-</style>
+<link rel="stylesheet" href="../css/recomendador.css">
+<script src="../js/recomendador.js"></script>
 </head>
-<body class="holding">
-  <header class="holding__brand">Hostiq Solutions</header>
-  <main class="holding__main" id="contenido">
-    <picture class="holding__picture">
-      <source media="(prefers-reduced-motion: reduce)" srcset="../img/cactus-en-construccion.jpg">
-      <img src="../img/cactus-en-construccion.gif" width="480" height="480" alt="A crane lifts the arm of a cactus under construction." fetchpriority="high">
-    </picture>
-    <h1 class="holding__title" lang="en">Just getting there</h1>
-  </main>
+<body>
+
+<a class="skip" href="#contenido">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="site-header__bar wrap">
+    <a class="brand" href="index.html" aria-label="Hostiq Solutions, home">hostiq</a>
+    <nav class="site-nav" id="menu" aria-label="Main">
+      <details class="drop" data-drop style="--i:0">
+        <summary>Solutions</summary>
+        <div class="drop__panel">
+          <a href="profitability.html">Profitability</a>
+          <a href="autonomy.html">Operational Autonomy</a>
+          <a href="property.html">Property Optimisation</a>
+        </div>
+      </details>
+      <a href="services.html" style="--i:1">Services</a>
+      <a href="cleaner-manager.html" style="--i:2">Cactus</a>
+      <a href="case-study.html" style="--i:3">Case study</a>
+      <a href="contact.html" style="--i:4">Contact</a> <a href="../index.html" lang="es" hreflang="es">Español</a>
+    </nav>
+    <a class="btn btn--small" href="recommender.html">Find my solution</a>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="menu" aria-expanded="false" aria-label="Open menu" data-open="Open menu" data-close="Close menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="hero surface">
+    <div class="wrap">
+      <h1 class="display hero__title reveal-lines" data-reveal>
+        <span class="line"><span class="mask" style="--i:0"><span>What if you</span></span> <span class="mask" style="--i:1"><span>turned your rental</span></span></span>
+        <span class="line"><span class="mask" style="--i:2"><span>into a</span></span> <span class="mask" style="--i:3"><span>business?</span></span></span>
+      </h1>
+      <div class="hero__body">
+        <div class="hero__intro" data-reveal>
+          <p class="lead soft">You might be wondering whether to take the step from hosting to managing your properties professionally. Here’s a secret: our goal is to give you more free time.</p>
+          <p class="lead soft">Improve your income, automate your operations and look after your property without giving up control of your business. No percentage of your bookings.</p>
+          <div class="hero__actions">
+            <a class="btn" href="recommender.html">Find my solution</a>
+            <a class="link" href="services.html">See services</a>
+          </div>
+        </div>
+        <figure class="hero__stage" data-reveal>
+          <div class="hero__layers" data-scroll>
+            <div class="browser hero__browser">
+              <div class="browser__bar" aria-hidden="true"></div>
+              <img src="../img/hba-web.jpg" width="1600" height="1000" fetchpriority="high" alt="The Hosted by Angel booking website: the home page, with the first of its two rooms.">
+            </div>
+            <div class="hero__phone">
+              <div class="phone"><img src="../img/hba-web-movil.jpg" width="520" height="1106" alt="The Hosted by Angel booking website on mobile: the home page, with the first of its two rooms."></div>
+            </div>
+          </div>
+          <figcaption>The booking website we built for Hosted by Angel, our reference case.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="pillars surface surface--tinta" id="soluciones">
+    <div class="wrap pillars__head">
+      <h2 class="display xl">What would you like to improve about your property?</h2>
+      <ul class="pillars__links">
+        <li><a class="link" href="#rentabilidad">Profitability</a></li>
+        <li><a class="link" href="#autonomia">Operational Autonomy</a></li>
+        <li><a class="link" href="#propiedad">Property Optimisation</a></li>
+      </ul>
+    </div>
+
+    <article class="pillar pillar--split section surface" id="rentabilidad">
+      <div class="wrap">
+        <div class="pillar__text">
+          <h3 class="display pillar__name">Profitability</h3>
+          <p class="h3 pillar__say">Make your property earn more.</p>
+          <p class="lead soft">Listing, prices and direct booking website.</p>
+          <ul class="incl">
+            <li>Your listing gets views but no bookings</li>
+            <li>You do not know what to charge each night</li>
+            <li>You depend on a single platform</li>
+          </ul>
+          <a class="link" href="profitability.html">See Profitability</a>
+        </div>
+        <figure class="pillar__media">
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true"></div>
+            <img src="../img/hba-web-room-1.jpg" width="1280" height="720" loading="lazy" alt="Room 1 page on the Hosted by Angel booking website: title, description and photo of the room.">
+          </div>
+          <figcaption>The booking website we built for Hosted by Angel, our reference case.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="pillar pillar--wide section surface surface--salvia" id="autonomia">
+      <div class="wrap">
+        <div class="pillar__text">
+          <h3 class="display pillar__name">Operational Autonomy</h3>
+          <p class="h3 pillar__say">Manage without being there for every clean.</p>
+          <p class="lead soft">Cleans, staff, check‑ins and check‑outs.</p>
+        </div>
+        <figure>
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true"></div>
+            <div class="pan" tabindex="0" data-scroll>
+              <img src="../img/app-cm-calendario.jpg" width="1396" height="368" loading="lazy" alt="Cactus cleaning calendar, September 2026.">
+            </div>
+          </div>
+          <figcaption>Real screen: cleaning calendar for September 2026.</figcaption>
+        </figure>
+        <ul class="incl">
+          <li>You coordinate every clean by hand</li>
+          <li>Check‑ins, check‑outs and manuals depend on you</li>
+          <li>You do not know what has been done or what is owed</li>
+        </ul>
+        <a class="link" href="autonomy.html">See Operational Autonomy</a>
+      </div>
+    </article>
+
+    <article class="pillar pillar--over surface surface--hondo" id="propiedad">
+      <figure>
+        <img src="../img/IMG_0346.jpg" width="1600" height="1066" loading="lazy" alt="Room 1 at Hosted by Angel at night: made bed with rolled towels, wall lamps and a picture of the moon">
+        <figcaption>Room 1 at Hosted by Angel, in Dublin.</figcaption>
+      </figure>
+      <div class="wrap">
+        <div class="pillar__text">
+          <h3 class="display pillar__name">Property Optimisation</h3>
+          <p class="h3 pillar__say">Offer a better stay.</p>
+          <p class="lead soft">Maintenance, smart home and interior design.</p>
+        </div>
+        <div>
+          <ul class="incl">
+            <li>Something breaks and you are not there</li>
+            <li>You do not know which devices to fit</li>
+            <li>Your property needs a new look</li>
+          </ul>
+          <a class="link" href="property.html">See Property Optimisation</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="not-agency section surface surface--tinta">
+    <div class="wrap">
+      <h2 class="display xl" id="gestora">Hostiq is not a management company.</h2>
+      <dl class="compare">
+        <div class="compare__side compare__side--them" data-reveal>
+          <dt><span class="share" aria-hidden="true"><span class="share__keep"></span><span class="share__cut"></span></span>A management company</dt>
+          <dd class="h3 num">Charges around 20% of your revenue.</dd>
+        </div>
+        <div class="compare__side compare__side--us" data-reveal>
+          <dt><span class="share" aria-hidden="true"><span class="share__keep"></span></span>Hostiq</dt>
+          <dd class="h3">No percentage. We set up the system, leave it running and you stay in charge.</dd>
+        </div>
+      </dl>
+      <table class="versus" aria-labelledby="gestora">
+        <thead>
+          <tr><td></td><th scope="col">Management company</th><th scope="col">Hostiq</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">How you pay</th><td>A percentage of your revenue</td><td>Per service, no percentage</td></tr>
+          <tr><th scope="row">Who sets the prices</th><td>Depends on the contract</td><td>You</td></tr>
+          <tr><th scope="row">Who chooses the staff</th><td>Depends on the contract</td><td>You</td></tr>
+          <tr><th scope="row">Who runs the day‑to‑day</th><td>The management company</td><td>You, with the system set up</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section surface surface--salvia" id="para-ti">
+    <div class="wrap">
+      <h2 class="display xl">Is Hostiq right for you?</h2>
+      <ul class="profiles">
+        <li>
+          <h3 class="display say">Independent hosts</h3>
+          <p>You run your property yourself and want it to earn more without handing it over to anyone.</p>
+          <a class="link" href="profitability.html">See Profitability</a>
+        </li>
+        <li>
+          <h3 class="display say">Owners who manage remotely</h3>
+          <p>You cannot be there for every clean or every check‑in, and you need to know what has been done.</p>
+          <a class="link" href="autonomy.html">See Operational Autonomy</a>
+        </li>
+        <li>
+          <h3 class="display say">Owners who want to leave their management company</h3>
+          <p>You want to set the prices and choose the staff yourself, and stop giving up a percentage of your revenue.</p>
+          <a class="link" href="services.html#operations-optimization">See Operations optimization</a>
+        </li>
+        <li>
+          <h3 class="display say">Small operators who want to grow</h3>
+          <p>Every new property adds cleans, staff and payments. You want to grow without your workload growing at the same pace.</p>
+          <a class="link" href="cleaner-manager.html">See Cactus</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section surface">
+    <div class="wrap split product">
+      <div class="product__text">
+        <h2 class="display xl">Cactus</h2>
+        <p class="h3">Cleans, staff and payments, in one app.</p>
+        <p class="lead soft">The Hostiq Solutions app for holiday rental owners.</p>
+        <a class="link" href="cleaner-manager.html">See Cactus</a>
+      </div>
+      <figure class="product__media">
+        <div class="browser"><img src="../img/app-cm-proof.jpg" width="788" height="780" loading="lazy" alt="Summary of a clean in Cactus."></div>
+        <figcaption>Real screen: summary of a clean.</figcaption>
+      </figure>
+      <ul class="incl incl--2">
+        <li>Booking sync</li>
+        <li>Mandatory checklists</li>
+        <li>Remote coordination</li>
+        <li>Hours worked</li>
+        <li>Staff payouts</li>
+        <li>Expense tracking</li>
+        <li>Restocking supplies</li>
+        <li>Maintenance history</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section surface surface--hondo">
+    <div class="wrap">
+      <h2 class="display h2">Services</h2>
+      <div class="services-group">
+        <h3>Profitability</h3>
+        <ul class="services" data-reveal>
+          <li style="--i:0"><a class="service" href="services.html#listing-optimization">
+            <h4 class="h3 service__name">Listing optimization</h4>
+            <p class="service__desc">Photos, text, prices and your direct booking website.</p>
+          </a></li>
+        </ul>
+      </div>
+      <div class="services-group">
+        <h3>Operational Autonomy</h3>
+        <ul class="services" data-reveal>
+          <li style="--i:0"><a class="service" href="services.html#operations-optimization">
+            <h4 class="h3 service__name">Operations optimization</h4>
+            <p class="service__desc">From check‑in to the room ready for the next guest.</p>
+          </a></li>
+          <li style="--i:1"><a class="service" href="cleaner-manager.html">
+            <h4 class="h3 service__name">Cactus</h4>
+            <p class="service__desc">The app you use to run cleans, staff and payments.</p>
+          </a></li>
+        </ul>
+      </div>
+      <div class="services-group">
+        <h3>Property Optimisation</h3>
+        <ul class="services" data-reveal>
+          <li style="--i:0"><a class="service" href="services.html#mantenimiento-y-mejoras">
+            <h4 class="h3 service__name">Maintenance and improvements</h4>
+            <p class="service__desc">On‑the‑ground support at your property, including emergencies.</p>
+          </a></li>
+          <li style="--i:1"><a class="service" href="services.html#hogar-inteligente">
+            <h4 class="h3 service__name">Smart home</h4>
+            <p class="service__desc">Which devices to fit. Automated check‑in and check‑out.</p>
+          </a></li>
+          <li style="--i:2"><a class="service" href="services.html#interiorismo">
+            <h4 class="h3 service__name">Interior design</h4>
+            <p class="service__desc">Design, structure and budget.</p>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case section surface">
+    <div class="wrap">
+      <div class="split">
+        <div class="case__text">
+          <h2 class="display h2">Hosted by Angel</h2>
+          <p class="lead soft">Our first client and reference case. The host was Angel, founder of Hostiq Solutions: two private rooms in Dublin, from June 2022 to September 2026.</p>
+        </div>
+        <figure class="case__media" data-scroll>
+          <div class="photo photo--main" data-reveal><img src="../img/room-2.jpg" width="1400" height="932" loading="lazy" alt="Room 2 at Hosted by Angel in Dublin: made bed, towels, wall lamp and standing mirror"></div>
+          <div class="photo photo--detail" data-reveal><img src="../img/room-2-detalle.jpg" width="1000" height="666" loading="lazy" alt="Headboard, cushions and picture in Room 2"></div>
+          <figcaption>Room 2, one of the two rooms.</figcaption>
+        </figure>
+      </div>
+      <dl class="stats">
+        <div class="stat" data-reveal>
+          <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="758">758</span></dt>
+          <dd>bookings on Airbnb</dd>
+        </div>
+        <div class="stat" data-reveal>
+          <dt><span class="rule rule--laton" aria-hidden="true"></span><span data-count="514">514</span></dt>
+          <dd>reviews, with an average of <span data-count="4.52">4.52</span></dd>
+        </div>
+        <div class="stat" data-reveal>
+          <dt><span class="rule rule--laton" aria-hidden="true"></span>+<span data-count="70">70</span>%</dt>
+          <dd>73 bookings received in February and March 2026, against 43 in 2025. It coincided with new photos and prices and with a 28% discount: the rise is attributed to the combination, not to the photos alone.</dd>
+        </div>
+      </dl>
+      <a class="link" href="case-study.html">Read the case study</a>
+    </div>
+  </section>
+
+  <section class="where section surface surface--salvia">
+    <div class="wrap split">
+      <h2 class="display h2">Where we work</h2>
+      <div class="where__ways">
+        <div>
+          <h3 class="h3">Remotely</h3>
+          <ul class="incl">
+            <li>Listing optimization, with your photos</li>
+            <li>Operations optimization</li>
+            <li>Smart home (consultancy)</li>
+            <li>Interior design (design only)</li>
+          </ul>
+        </div>
+        <div class="where__persona">
+          <h3 class="h3">In person</h3>
+          <p>Malaga, Torremolinos and Benalmadena. Rest of the Costa del Sol, on request.</p>
+          <p>Everything we do remotely, plus these, in person only:</p>
+          <ul class="incl">
+            <li>Maintenance and improvements</li>
+            <li>Smart home (installation)</li>
+            <li>Interior design (fit‑out)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3">International</h3>
+          <ul class="incl">
+            <li>Cactus</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface surface--tinta" id="recomendador">
+    <div class="wrap">
+      <h2 class="display xl reveal-lines" data-reveal><span class="mask" style="--i:0"><span>Where should</span></span> <span class="mask" style="--i:1"><span>you start?</span></span></h2>
+      <div class="reco" data-reco>
+        <div class="reco__sin" data-sin>
+          <p class="lead soft">Tell us what you would like to improve about your property and we will tell you where to start.</p>
+          <a class="btn" href="https://wa.me/34602643035?text=Hi%2C%20I%27d%20like%20some%20information%20for%20my%20property">Message us on WhatsApp</a>
+        </div>
+
+        <div class="split" data-con hidden>
+          <div class="reco__intro">
+            <p class="lead soft">Tell us about your case in three questions and we will tell you where to start.</p>
+            <p class="small soft">This website does not store your answers.</p>
+          </div>
+
+          <div>
+            <form autocomplete="off" data-mensaje="Hi, I&#x27;ve used the recommender on your website.
+Properties: {cantidad}
+What I want to solve: {problema}
+Area: {zona}" data-recomendacion="Recommendation: {servicio}. {segundo}" data-alternativas="I&#x27;d like to ask about alternatives outside your area.">
+              <fieldset>
+                <legend class="h3" tabindex="-1"><span class="reco__paso num">Step 1 of 3</span> How many properties do you have?</legend>
+                <div class="opts opts--2">
+                  <label class="opt"><input type="radio" name="cantidad" value="1"> <span>1</span></label>
+                  <label class="opt"><input type="radio" name="cantidad" value="2-5"> <span>2 to 5</span></label>
+                  <label class="opt"><input type="radio" name="cantidad" value="6-10"> <span>6 to 10</span></label>
+                  <label class="opt"><input type="radio" name="cantidad" value="mas-10"> <span>More than 10</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="h3" tabindex="-1"><span class="reco__paso num">Step 2 of 3</span> What do you want to solve first?</legend>
+                <div class="opts opts--2">
+                  <label class="opt"><input type="radio" name="problema" value="ingresos"> <span>I want to increase my income</span></label>
+                  <label class="opt"><input type="radio" name="problema" value="tiempo"> <span>I spend too much time on the day‑to‑day</span></label>
+                  <label class="opt"><input type="radio" name="problema" value="limpiezas"> <span>I find it hard to coordinate the cleans</span></label>
+                  <label class="opt"><input type="radio" name="problema" value="lejos"> <span>I live far from my property</span></label>
+                  <label class="opt"><input type="radio" name="problema" value="automatizar"> <span>I want to automate my property</span></label>
+                  <label class="opt"><input type="radio" name="problema" value="gestora"> <span>I want to stop depending on a management company</span></label>
+                  <label class="opt"><input type="radio" name="problema" value="empezando"> <span>I am just starting out</span></label>
+                  <label class="opt"><input type="radio" name="problema" value="estado"> <span>It needs repairs or a new look</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="h3" tabindex="-1"><span class="reco__paso num">Step 3 of 3</span> Where is it?</legend>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="zona" value="malaga"> <span>Malaga, Torremolinos or Benalmadena</span></label>
+                  <label class="opt"><input type="radio" name="zona" value="costa"> <span>Another area of the Costa del Sol</span></label>
+                  <label class="opt"><input type="radio" name="zona" value="fuera"> <span>Outside the Costa del Sol</span></label>
+                </div>
+                <label class="reco__ciudad"><span>City and country (optional)</span> <input type="text" name="ciudad" maxlength="80"></label>
+              </fieldset>
+              <p class="reco__aviso" role="alert" data-aviso hidden>Choose an option to continue.</p>
+              <div class="reco__nav">
+                <button class="link" type="button" data-atras>Back</button>
+                <button class="btn" type="submit"><span data-siguiente>Next</span><span data-ver hidden>See result</span></button>
+              </div>
+            </form>
+
+            <div class="reco__resultado" data-resultado hidden>
+              <h2 class="display" tabindex="-1"><span class="h3" data-si="recomendado">We recommend starting with</span>
+                <span data-si="servicio-listing">Listing optimization</span>
+                <span data-si="servicio-operations">Operations optimization</span>
+                <span data-si="servicio-cleaner-manager">Cactus</span>
+                <span data-si="servicio-hogar">Smart home</span>
+                <span data-si="servicio-mantenimiento">Maintenance and improvements</span>
+                <span data-si="sin-cobertura">We do not cover that area in person.</span></h2>
+              <p class="lead soft" data-si="sin-cobertura">We do repairs and interior fit‑outs in person, and only on the Costa del Sol. We can do the interior design remotely. Message us and we will look at the alternatives with you.</p>
+              <p class="lead soft" data-si="problema-ingresos">We work on your listing, your prices and your own direct booking website. After 90 days we measure your numbers again and show you the before and after.</p>
+              <p class="lead soft" data-si="problema-tiempo">We set up the system, from check‑in to the room ready for the next guest, and leave it running.</p>
+              <p class="lead soft" data-si="problema-limpiezas">Cleans, staff and payments, in one app.</p>
+              <p class="lead soft" data-si="problema-lejos">We organise check‑ins, check‑outs, cleans and issues, and leave the system running.</p>
+              <p class="lead soft" data-si="problema-automatizar">We recommend the devices your property needs and automate check‑in and check‑out.</p>
+              <p class="lead soft" data-si="problema-gestora">We set up the system, leave it running and you stay in charge. No percentage of your bookings.</p>
+              <p class="lead soft" data-si="problema-empezando">You start with your listing and prices already prepared, and with your own direct booking website.</p>
+              <p class="lead soft" data-si="problema-estado">We take care of repairs and improvements. Anything that requires a certificate is done by an authorised professional, coordinated by Angel.</p>
+              <p class="lead soft" data-si="nota-solo-consultoria" data-servicio="Smart home (consultancy)">We tell you remotely which devices your property needs. We only do the installation in person, on the Costa del Sol.</p>
+              <p class="reco__nota" data-si="nota-bajo-consulta">In your area, in-person work is on request.</p>
+              <p class="reco__nota" data-si="nota-a-distancia">Outside the Costa del Sol we work remotely.</p>
+              <p class="lead" data-si="con-app"><span>Includes the Cactus app, for a separate fee.</span> <a class="link" href="cleaner-manager.html">See Cactus</a></p>
+              <p class="lead" data-si="despues"><span>And then</span>
+                <a class="link" href="services.html#listing-optimization" data-si="segundo-listing">Listing optimization</a>
+                <a class="link" href="services.html#operations-optimization" data-si="segundo-operations">Operations optimization</a>
+                <a class="link" href="cleaner-manager.html" data-si="segundo-cleaner-manager">Cactus</a>
+                <a class="link" href="services.html#mantenimiento-y-mejoras" data-si="segundo-mantenimiento">Maintenance and improvements</a>
+                <a class="link" href="services.html#interiorismo" data-si="segundo-interiorismo">Interior design</a></p>
+              <div class="contact__actions">
+                <a class="btn" href="https://wa.me/34602643035?text=Hi%2C%20I%27d%20like%20some%20information%20for%20my%20property" data-enlace><span data-si="recomendado">Message us on WhatsApp</span><span data-si="sin-cobertura">Ask about alternatives</span></a>
+                <a class="link" href="services.html#listing-optimization" data-si="servicio-listing">See what it includes</a>
+                <a class="link" href="services.html#operations-optimization" data-si="servicio-operations">See what it includes</a>
+                <a class="link" href="cleaner-manager.html" data-si="servicio-cleaner-manager">See what it includes</a>
+                <a class="link" href="services.html#hogar-inteligente" data-si="servicio-hogar">See what it includes</a>
+                <a class="link" href="services.html#mantenimiento-y-mejoras" data-si="servicio-mantenimiento">See what it includes</a>
+              </div>
+              <p class="small soft">The message is already written with your answers. It only reaches us if you send it.</p>
+              <button class="link" type="button" data-reinicio>Start again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer surface surface--tinta">
+  <div class="wrap">
+    <div class="site-footer__in">
+      <a class="brand" href="index.html" aria-label="Hostiq Solutions, home">hostiq</a>
+      <nav aria-label="Footer">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="profitability.html">Profitability</a>
+        <a href="autonomy.html">Operational Autonomy</a>
+        <a href="property.html">Property Optimisation</a>
+        <a href="services.html">Services</a>
+        <a href="cleaner-manager.html">Cactus</a>
+        <a href="case-study.html">Case study</a>
+        <a href="contact.html">Contact</a> <a href="../index.html" lang="es" hreflang="es">Español</a>
+      </nav>
+      <p>Hostiq Solutions, Malaga, 2026</p>
+      <nav class="site-footer__legal" aria-label="Legal">
+        <a href="legal-notice.html">Legal notice</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
