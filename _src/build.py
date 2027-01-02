@@ -125,6 +125,7 @@ for page in ('index.html', 'assessment.html', 'caso-real.html', 'cleaner-manager
     assert page in out
     url = SITE + re.sub(r'index\.html$', '', page)
     out['showcase/' + page] = REDIRECT.format(lang='en' if page.startswith('en/') else 'es', rel=url, abs=url)
+out['showcase/cactus/index.html'] = REDIRECT.format(lang='es', rel='https://cactusbyhostiq.com/', abs='https://cactusbyhostiq.com/')
 out['sitemap.xml'] = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
